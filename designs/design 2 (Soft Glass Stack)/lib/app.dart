@@ -1,0 +1,26 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'core/l10n/app_localizations.dart';
+import 'core/router.dart';
+import 'core/theme/app_theme.dart';
+import 'core/theme/theme_mode.dart';
+
+class NaqlPlusApp extends ConsumerWidget {
+  const NaqlPlusApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+    onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.light,
+    darkTheme: AppTheme.dark,
+    themeMode: ref.watch(themeModeProvider),
+    routerConfig: ref.watch(routerProvider),
+    supportedLocales: AppLocalizations.supportedLocales,
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      ...GlobalMaterialLocalizations.delegates,
+    ],
+  );
+}
