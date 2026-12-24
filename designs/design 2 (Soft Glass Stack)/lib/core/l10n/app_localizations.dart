@@ -157,23 +157,11 @@ abstract class AppLocalizations {
   /// **'Find a trip'**
   String get findTrip;
 
-  /// No description provided for @yourNextTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Your next trip'**
-  String get yourNextTrip;
-
   /// No description provided for @seatBooked.
   ///
   /// In en, this message translates to:
   /// **'Seat booked'**
   String get seatBooked;
-
-  /// No description provided for @leavingTomorrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Leaving tomorrow'**
-  String get leavingTomorrow;
 
   /// No description provided for @groupTitle.
   ///
@@ -220,7 +208,7 @@ abstract class AppLocalizations {
   /// No description provided for @perSeat.
   ///
   /// In en, this message translates to:
-  /// **'per seat'**
+  /// **'Per seat'**
   String get perSeat;
 
   /// No description provided for @seatsLeft.
@@ -258,12 +246,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel for free before: {time}'**
   String cancelRule(String time);
-
-  /// No description provided for @bookSeat.
-  ///
-  /// In en, this message translates to:
-  /// **'Book a seat'**
-  String get bookSeat;
 
   /// No description provided for @tripFull.
   ///
@@ -307,29 +289,533 @@ abstract class AppLocalizations {
   /// **'See trip'**
   String get seeTrip;
 
-  /// No description provided for @showMap.
+  /// No description provided for @logIn.
   ///
   /// In en, this message translates to:
-  /// **'Show map'**
-  String get showMap;
+  /// **'Log in'**
+  String get logIn;
 
-  /// No description provided for @showTicket.
+  /// No description provided for @logInTitle.
   ///
   /// In en, this message translates to:
-  /// **'Show ticket'**
-  String get showTicket;
+  /// **'Welcome to NaqlPlus'**
+  String get logInTitle;
 
-  /// No description provided for @nextCard.
+  /// No description provided for @logInBody.
   ///
   /// In en, this message translates to:
-  /// **'Next trip'**
-  String get nextCard;
+  /// **'Log in to find your next trip.'**
+  String get logInBody;
 
-  /// No description provided for @cardPosition.
+  /// No description provided for @loginField.
   ///
   /// In en, this message translates to:
-  /// **'{index} of {total}'**
-  String cardPosition(int index, int total);
+  /// **'Phone or username'**
+  String get loginField;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @useDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the demo account'**
+  String get useDemo;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get noAccount;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Log in'**
+  String get haveAccount;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @welcomeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String welcomeName(String name);
+
+  /// No description provided for @yourNameHere.
+  ///
+  /// In en, this message translates to:
+  /// **'your name'**
+  String get yourNameHere;
+
+  /// No description provided for @nameField.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get nameField;
+
+  /// No description provided for @usernameField.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get usernameField;
+
+  /// No description provided for @phoneField.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phoneField;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0550 12 34 56'**
+  String get phoneHint;
+
+  /// No description provided for @passwordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get passwordHelp;
+
+  /// No description provided for @errorRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill this in to continue.'**
+  String get errorRequired;
+
+  /// No description provided for @errorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Use between 2 and 24 characters.'**
+  String get errorName;
+
+  /// No description provided for @errorUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3 to 20 letters, numbers, dots or underscores.'**
+  String get errorUsername;
+
+  /// No description provided for @errorPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 10 digits starting with 05, 06 or 07.'**
+  String get errorPhone;
+
+  /// No description provided for @errorPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get errorPassword;
+
+  /// No description provided for @errorWrongLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'That login and password don\'t match.'**
+  String get errorWrongLogin;
+
+  /// No description provided for @errorUsernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is taken. Try another one.'**
+  String get errorUsernameTaken;
+
+  /// No description provided for @errorPhoneTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number already has an account.'**
+  String get errorPhoneTaken;
+
+  /// No description provided for @errorGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errorGeneral;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next seat is a few taps away.'**
+  String get welcomeBody;
+
+  /// No description provided for @letsGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go'**
+  String get letsGo;
+
+  /// No description provided for @openProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open profile'**
+  String get openProfile;
+
+  /// No description provided for @closeProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Close profile'**
+  String get closeProfile;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @tripsTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips taken'**
+  String get tripsTaken;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'Your past trips'**
+  String get history;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trips will appear here after you travel.'**
+  String get historyEmpty;
+
+  /// No description provided for @showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get showAll;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @canceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Canceled'**
+  String get canceled;
+
+  /// No description provided for @chooseFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving from'**
+  String get chooseFrom;
+
+  /// No description provided for @chooseTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Going to'**
+  String get chooseTo;
+
+  /// No description provided for @findPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a place'**
+  String get findPlace;
+
+  /// No description provided for @noPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'No stop with that name.'**
+  String get noPlace;
+
+  /// No description provided for @when.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get when;
+
+  /// No description provided for @otherDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Other day'**
+  String get otherDay;
+
+  /// No description provided for @seeBuses.
+  ///
+  /// In en, this message translates to:
+  /// **'See buses'**
+  String get seeBuses;
+
+  /// No description provided for @busCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no buses} =1{1 bus} other{{count} buses}}'**
+  String busCount(int count);
+
+  /// No description provided for @sortTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get sortTime;
+
+  /// No description provided for @sortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get sortPrice;
+
+  /// No description provided for @noTripsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips this time'**
+  String get noTripsTitle;
+
+  /// No description provided for @noTripsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No bus goes from {from} to {to} on this day. Try another day or another stop.'**
+  String noTripsBody(String from, String to);
+
+  /// No description provided for @changeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my search'**
+  String get changeSearch;
+
+  /// No description provided for @places.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get places;
+
+  /// No description provided for @fewerPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'One place less'**
+  String get fewerPlaces;
+
+  /// No description provided for @morePlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'One place more'**
+  String get morePlaces;
+
+  /// No description provided for @placeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 place} other{{count} places}}'**
+  String placeCount(int count);
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @freeCancelOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Free cancellation has ended for this trip.'**
+  String get freeCancelOver;
+
+  /// No description provided for @bookPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Book 1 seat} other{Book {count} seats}}'**
+  String bookPlaces(int count);
+
+  /// No description provided for @seatsGone.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone just took those seats. Check what is left.'**
+  String get seatsGone;
+
+  /// No description provided for @bookedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re booked, {name}'**
+  String bookedTitle(String name);
+
+  /// No description provided for @bookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking'**
+  String get bookingTitle;
+
+  /// No description provided for @showCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code to the driver'**
+  String get showCode;
+
+  /// No description provided for @seeBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'See booking'**
+  String get seeBooking;
+
+  /// No description provided for @backHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get backHome;
+
+  /// No description provided for @cancelBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get cancelBooking;
+
+  /// No description provided for @cancelQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get cancelQuestion;
+
+  /// No description provided for @cancelExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your seats go back on sale. It\'s free.'**
+  String get cancelExplain;
+
+  /// No description provided for @keepBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get keepBooking;
+
+  /// No description provided for @bookingCanceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking canceled.'**
+  String get bookingCanceled;
+
+  /// No description provided for @tooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s too late to cancel this trip.'**
+  String get tooLate;
+
+  /// No description provided for @bookingNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find this booking.'**
+  String get bookingNotFound;
+
+  /// No description provided for @travelAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel this route again'**
+  String get travelAgain;
+
+  /// No description provided for @previewTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview travel day'**
+  String get previewTravel;
+
+  /// No description provided for @stageBoarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to board'**
+  String get stageBoarding;
+
+  /// No description provided for @stageBoardingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {vehicle} leaves {place} at {time}.'**
+  String stageBoardingBody(String vehicle, String place, String time);
+
+  /// No description provided for @stageOnWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get stageOnWay;
+
+  /// No description provided for @stageOnWayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You arrive in {place} around {time}.'**
+  String stageOnWayBody(String place, String time);
+
+  /// No description provided for @stageArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve arrived'**
+  String get stageArrived;
+
+  /// No description provided for @stageArrivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {place}.'**
+  String stageArrivedBody(String place);
+
+  /// No description provided for @stepBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get stepBoard;
+
+  /// No description provided for @stepRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride'**
+  String get stepRide;
+
+  /// No description provided for @stepArrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive'**
+  String get stepArrive;
+
+  /// No description provided for @demoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo: next step'**
+  String get demoNext;
+
+  /// No description provided for @demoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a demo. It follows the timetable, not the live position of the bus.'**
+  String get demoNote;
+
+  /// No description provided for @finishTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish trip'**
+  String get finishTrip;
+
+  /// No description provided for @payDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} DA in cash'**
+  String payDriver(int amount);
 }
 
 class _AppLocalizationsDelegate

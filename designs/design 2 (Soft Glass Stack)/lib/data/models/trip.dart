@@ -34,9 +34,29 @@ class Trip {
   /// Points of the line drawn on the map, from departure to destination.
   final List<LatLng> path;
 
+  /// Such as "Boumerdès – Tizi Ouzou". Never breaks a line inside a name.
+  String get routeName => routeNameOf(from, to);
+
+  static String routeNameOf(Stop from, Stop to) =>
+      [from, to].map((stop) => stop.name.replaceAll(' ', '\u00a0')).join(' – ');
+
   bool get isFull => seatsLeft == 0;
   Duration get duration => arrival.difference(departure);
 
   /// Daily trips can be cancelled for free until 2 hours before departure.
   DateTime get cancelUntil => departure.subtract(const Duration(hours: 2));
+
+  Trip withSeatsLeft(int seatsLeft) => Trip(
+    id: id,
+    from: from,
+    to: to,
+    departure: departure,
+    arrival: arrival,
+    price: price,
+    capacity: capacity,
+    seatsLeft: seatsLeft,
+    operatorName: operatorName,
+    vehicle: vehicle,
+    path: path,
+  );
 }

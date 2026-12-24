@@ -32,9 +32,7 @@
   "to": "To",
   "swapStops": "Swap departure and destination",
   "findTrip": "Find a trip",
-  "yourNextTrip": "Your next trip",
   "seatBooked": "Seat booked",
-  "leavingTomorrow": "Leaving tomorrow",
   "groupTitle": "Go together",
   "groupBody": "A beach day, a wedding, a class trip. Tell us where and how many, and operators send you a price.",
   "groupAction": "Plan a group trip",
@@ -60,7 +58,7 @@
       }
     }
   },
-  "perSeat": "per seat",
+  "perSeat": "Per seat",
   "seatsLeft": "{count, plural, =0{Full} =1{1 seat left} other{{count} seats left}}",
   "@seatsLeft": {
     "placeholders": {
@@ -98,7 +96,6 @@
       }
     }
   },
-  "bookSeat": "Book a seat",
   "tripFull": "This trip is full",
   "routeMap": "Map of the route from {from} to {to}",
   "@routeMap": {
@@ -116,17 +113,174 @@
   "tripNotFound": "This trip is no longer available.",
   "tryAgain": "Try again",
   "seeTrip": "See trip",
-  "showMap": "Show map",
-  "showTicket": "Show ticket",
-  "nextCard": "Next trip",
-  "cardPosition": "{index} of {total}",
-  "@cardPosition": {
+  "logIn": "Log in",
+  "logInTitle": "Welcome to NaqlPlus",
+  "logInBody": "Log in to find your next trip.",
+  "loginField": "Phone or username",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "useDemo": "Try the demo account",
+  "noAccount": "New here? Create an account",
+  "haveAccount": "Already have an account? Log in",
+  "createAccount": "Create account",
+  "welcomeName": "Welcome, {name}",
+  "@welcomeName": {
     "placeholders": {
-      "index": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yourNameHere": "your name",
+  "nameField": "What should we call you?",
+  "usernameField": "Username",
+  "phoneField": "Phone number",
+  "phoneHint": "0550 12 34 56",
+  "passwordHelp": "At least 8 characters",
+  "errorRequired": "Fill this in to continue.",
+  "errorName": "Use between 2 and 24 characters.",
+  "errorUsername": "Use 3 to 20 letters, numbers, dots or underscores.",
+  "errorPhone": "Enter 10 digits starting with 05, 06 or 07.",
+  "errorPassword": "Use at least 8 characters.",
+  "errorWrongLogin": "That login and password don't match.",
+  "errorUsernameTaken": "This username is taken. Try another one.",
+  "errorPhoneTaken": "This phone number already has an account.",
+  "errorGeneral": "Something went wrong. Try again.",
+  "welcomeBody": "Your next seat is a few taps away.",
+  "letsGo": "Let's go",
+  "openProfile": "Open profile",
+  "closeProfile": "Close profile",
+  "profile": "Profile",
+  "tripsTaken": "Trips taken",
+  "logOut": "Log out",
+  "history": "Your past trips",
+  "historyEmpty": "Your trips will appear here after you travel.",
+  "showAll": "Show all",
+  "showLess": "Show less",
+  "completed": "Completed",
+  "canceled": "Canceled",
+  "chooseFrom": "Leaving from",
+  "chooseTo": "Going to",
+  "findPlace": "Find a place",
+  "noPlace": "No stop with that name.",
+  "when": "When",
+  "otherDay": "Other day",
+  "seeBuses": "See buses",
+  "busCount": "{count, plural, =0{no buses} =1{1 bus} other{{count} buses}}",
+  "@busCount": {
+    "placeholders": {
+      "count": {
         "type": "int"
+      }
+    }
+  },
+  "sortTime": "Time",
+  "sortPrice": "Price",
+  "noTripsTitle": "No trips this time",
+  "noTripsBody": "No bus goes from {from} to {to} on this day. Try another day or another stop.",
+  "@noTripsBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
       },
-      "total": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSearch": "Change my search",
+  "places": "Places",
+  "fewerPlaces": "One place less",
+  "morePlaces": "One place more",
+  "placeCount": "{count, plural, =1{1 place} other{{count} places}}",
+  "@placeCount": {
+    "placeholders": {
+      "count": {
         "type": "int"
+      }
+    }
+  },
+  "total": "Total",
+  "freeCancelOver": "Free cancellation has ended for this trip.",
+  "bookPlaces": "{count, plural, =1{Book 1 seat} other{Book {count} seats}}",
+  "@bookPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seatsGone": "Someone just took those seats. Check what is left.",
+  "bookedTitle": "You're booked, {name}",
+  "@bookedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingTitle": "Your booking",
+  "showCode": "Show this code to the driver",
+  "seeBooking": "See booking",
+  "backHome": "Back to home",
+  "cancelBooking": "Cancel booking",
+  "cancelQuestion": "Cancel this booking?",
+  "cancelExplain": "Your seats go back on sale. It's free.",
+  "keepBooking": "Keep it",
+  "bookingCanceled": "Booking canceled.",
+  "tooLate": "It's too late to cancel this trip.",
+  "bookingNotFound": "We couldn't find this booking.",
+  "travelAgain": "Travel this route again",
+  "previewTravel": "Preview travel day",
+  "stageBoarding": "Time to board",
+  "stageBoardingBody": "Your {vehicle} leaves {place} at {time}.",
+  "@stageBoardingBody": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stageOnWay": "On the way",
+  "stageOnWayBody": "You arrive in {place} around {time}.",
+  "@stageOnWayBody": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stageArrived": "You've arrived",
+  "stageArrivedBody": "Welcome to {place}.",
+  "@stageArrivedBody": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stepBoard": "Board",
+  "stepRide": "Ride",
+  "stepArrive": "Arrive",
+  "demoNext": "Demo: next step",
+  "demoNote": "This is a demo. It follows the timetable, not the live position of the bus.",
+  "finishTrip": "Finish trip",
+  "payDriver": "{amount} DA in cash",
+  "@payDriver": {
+    "placeholders": {
+      "amount": {
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   }
