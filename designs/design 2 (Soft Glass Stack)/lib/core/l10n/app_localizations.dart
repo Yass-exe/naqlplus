@@ -5,7 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_fr.dart';
 
 // ignore_for_file: type=lint
 
@@ -89,7 +91,11 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ar'),
+    Locale('fr'),
+  ];
 
   /// No description provided for @appTitle.
   ///
@@ -463,30 +469,6 @@ abstract class AppLocalizations {
   /// **'Let\'s go'**
   String get letsGo;
 
-  /// No description provided for @openProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Open profile'**
-  String get openProfile;
-
-  /// No description provided for @closeProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Close profile'**
-  String get closeProfile;
-
-  /// No description provided for @profile.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get profile;
-
-  /// No description provided for @tripsTaken.
-  ///
-  /// In en, this message translates to:
-  /// **'Trips taken'**
-  String get tripsTaken;
-
   /// No description provided for @logOut.
   ///
   /// In en, this message translates to:
@@ -510,12 +492,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show all'**
   String get showAll;
-
-  /// No description provided for @showLess.
-  ///
-  /// In en, this message translates to:
-  /// **'Show less'**
-  String get showLess;
 
   /// No description provided for @completed.
   ///
@@ -816,6 +792,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} DA in cash'**
   String payDriver(int amount);
+
+  /// No description provided for @travelMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the routes you have traveled'**
+  String get travelMap;
+
+  /// No description provided for @travelEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every route you travel will be\ndrawn on this map.'**
+  String get travelEmpty;
+
+  /// No description provided for @travelTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 trip} other{{count} trips}}'**
+  String travelTrips(int count);
+
+  /// No description provided for @travelTowns.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 town} other{{count} towns}}'**
+  String travelTowns(int count);
+
+  /// No description provided for @travelSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{trips} between {towns}\n{hours} h {minutes} min on the road'**
+  String travelSummary(String trips, String towns, int hours, int minutes);
+
+  /// No description provided for @nextTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next trip'**
+  String get nextTrip;
+
+  /// No description provided for @noNextTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing booked yet'**
+  String get noNextTrip;
+
+  /// No description provided for @openMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Open menu'**
+  String get openMenu;
+
+  /// No description provided for @closeMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Close menu'**
+  String get closeMenu;
+
+  /// No description provided for @menuProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get menuProfile;
+
+  /// No description provided for @menuHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get menuHistory;
+
+  /// No description provided for @menuFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite buses'**
+  String get menuFavorites;
+
+  /// No description provided for @menuFrequent.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequent destinations'**
+  String get menuFrequent;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @savedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None saved yet} other{{count} saved}}'**
+  String savedCount(int count);
+
+  /// No description provided for @mostly.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly {place}'**
+  String mostly(String place);
+
+  /// No description provided for @noTravelYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips yet'**
+  String get noTravelYet;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite buses yet'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a trip to find that bus again here.'**
+  String get favoritesEmptyBody;
+
+  /// No description provided for @favoritesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The next departure of each bus you saved.'**
+  String get favoritesBody;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this bus'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this bus from favorites'**
+  String get removeFavorite;
+
+  /// No description provided for @frequentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place and pick your day.'**
+  String get frequentBody;
+
+  /// No description provided for @frequentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The places you travel to most will appear here.'**
+  String get frequentEmpty;
+
+  /// No description provided for @frequentDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{trips}, last time from {place}'**
+  String frequentDetail(String trips, String place);
+
+  /// No description provided for @minibus.
+  ///
+  /// In en, this message translates to:
+  /// **'Minibus'**
+  String get minibus;
+
+  /// No description provided for @coach.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach'**
+  String get coach;
 }
 
 class _AppLocalizationsDelegate
@@ -829,7 +967,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['ar', 'en', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -838,8 +976,12 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
     case 'en':
       return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
   }
 
   throw FlutterError(

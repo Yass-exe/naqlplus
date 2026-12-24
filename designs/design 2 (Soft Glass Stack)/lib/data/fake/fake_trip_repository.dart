@@ -189,32 +189,32 @@ class FakeTripRepository implements TripRepository {
 
   static const _algiers = Stop(
     id: 'algiers',
-    name: 'Algiers',
+    names: {'en': 'Algiers', 'fr': 'Alger', 'ar': 'الجزائر'},
     position: LatLng(36.7640, 3.0570),
   );
   static const _blida = Stop(
     id: 'blida',
-    name: 'Blida',
+    names: {'en': 'Blida', 'fr': 'Blida', 'ar': 'البليدة'},
     position: LatLng(36.4720, 2.8330),
   );
   static const _bouira = Stop(
     id: 'bouira',
-    name: 'Bouira',
+    names: {'en': 'Bouira', 'fr': 'Bouira', 'ar': 'البويرة'},
     position: LatLng(36.3750, 3.9020),
   );
   static const _boumerdes = Stop(
     id: 'boumerdes',
-    name: 'Boumerdès',
+    names: {'en': 'Boumerdès', 'fr': 'Boumerdès', 'ar': 'بومرداس'},
     position: LatLng(36.7600, 3.4730),
   );
   static const _tipaza = Stop(
     id: 'tipaza',
-    name: 'Tipaza',
+    names: {'en': 'Tipaza', 'fr': 'Tipaza', 'ar': 'تيبازة'},
     position: LatLng(36.5890, 2.4470),
   );
   static const _tiziOuzou = Stop(
     id: 'tizi-ouzou',
-    name: 'Tizi Ouzou',
+    names: {'en': 'Tizi Ouzou', 'fr': 'Tizi Ouzou', 'ar': 'تيزي وزو'},
     position: LatLng(36.7117, 4.0459),
   );
 

@@ -23,7 +23,6 @@ class BookingScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => GlassPage(
-    onBack: () => context.go('/'),
     children: switch (ref.watch(bookingProvider(code))) {
       AsyncValue(value: final booking?) => [
         _Pass(booking: booking, isNew: isNew),
@@ -85,10 +84,10 @@ class _Pass extends ConsumerWidget {
           const SizedBox(height: 20),
           WindowMap(trip: trip, height: 180),
           const SizedBox(height: 22),
-          centred(trip.routeName, text.titleLarge),
+          centred(context.routeName(trip.from, trip.to), text.titleLarge),
           const SizedBox(height: 6),
           centred(
-            '${context.formatDay(trip.departure)}, '
+            '${context.formatDay(trip.departure)}${context.comma}'
             '${context.formatTime(trip.departure)}'
             ' – ${context.formatTime(trip.arrival)}',
             text.bodyLarge,
@@ -99,7 +98,7 @@ class _Pass extends ConsumerWidget {
             centred(l10n.showCode, text.bodyLarge),
           ],
           const SizedBox(height: 22),
-          FactRow(trip.operatorName, trip.vehicle),
+          FactRow(trip.operatorName, context.vehicleName(trip)),
           FactRow(l10n.places, '${booking.places}'),
           FactRow(l10n.total, l10n.price(booking.total), strong: true),
           if (isUpcoming) ...[
@@ -174,7 +173,7 @@ class _Actions extends ConsumerWidget {
             Text(
               canCancel
                   ? l10n.cancelRule(
-                      '${context.formatDay(trip.cancelUntil)}, '
+                      '${context.formatDay(trip.cancelUntil)}${context.comma}'
                       '${context.formatTime(trip.cancelUntil)}',
                     )
                   : l10n.freeCancelOver,

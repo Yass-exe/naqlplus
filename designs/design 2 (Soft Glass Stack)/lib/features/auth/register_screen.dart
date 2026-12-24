@@ -97,6 +97,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           const SizedBox(height: 14),
           TextFormField(
             controller: _username,
+            textDirection: TextDirection.ltr,
             validator: (value) =>
                 RegExp(r'^[a-zA-Z0-9._]{3,20}$').hasMatch((value ?? '').trim())
                 ? null
@@ -113,6 +114,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           const SizedBox(height: 14),
           TextFormField(
             controller: _phone,
+            textDirection: TextDirection.ltr,
             validator: (value) =>
                 isAlgerianMobile(value ?? '') ? null : l10n.errorPhone,
             keyboardType: TextInputType.phone,

@@ -14,11 +14,12 @@ import '../../core/widgets/theme_switch_button.dart';
 import '../../core/widgets/trip_stack.dart';
 import '../../data/models/booking.dart';
 import '../../data/providers.dart';
-import '../profile/profile_panel.dart';
+import '../history/history_screen.dart';
+import '../menu/side_bar.dart';
 
 /// A seat by the window: the view stays clear on top, and glass rises from
-/// the bottom of the screen, close to the thumb. The profile icon floats over
-/// everything, and a swipe to the right opens the profile.
+/// the bottom of the screen, close to the thumb. The passenger's icon floats
+/// over everything, and opens the side bar. So does a swipe.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -29,7 +30,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final _scaffold = GlobalKey<ScaffoldState>();
   var _isScrolled = false;
-  var _isProfileOpen = false;
+  var _isMenuOpen = false;
 
   bool _onScroll(ScrollNotification notification) {
     final isScrolled = notification.metrics.pixels > 8;
@@ -40,17 +41,17 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    // Android's Back button closes the profile instead of leaving the app.
+    // Android's Back button closes the side bar instead of leaving the app.
     return PopScope(
-      canPop: !_isProfileOpen,
+      canPop: !_isMenuOpen,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _scaffold.currentState?.closeDrawer();
       },
       child: Scaffold(
         key: _scaffold,
-        onDrawerChanged: (isOpen) => setState(() => _isProfileOpen = isOpen),
-        drawer: const ProfilePanel(),
-        drawerScrimColor: Colors.black26,
+        onDrawerChanged: (isOpen) => setState(() => _isMenuOpen = isOpen),
+        drawer: const SideBar(),
+        drawerScrimColor: Colors.black38,
         // The swipe works from anywhere, not only from the edge, where Android
         // already uses it to go back.
         drawerEdgeDragWidth: size.width,
@@ -88,7 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 PositionedDirectional(
                   start: 20,
                   top: 8,
-                  child: _ProfileIcon(isLifted: _isScrolled),
+                  child: _MenuIcon(isLifted: _isScrolled),
                 ),
               ],
             ),
@@ -100,8 +101,8 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 /// Stays in place while the page scrolls, and rises a little above it.
-class _ProfileIcon extends StatelessWidget {
-  const _ProfileIcon({required this.isLifted});
+class _MenuIcon extends StatelessWidget {
+  const _MenuIcon({required this.isLifted});
 
   final bool isLifted;
 
@@ -133,7 +134,7 @@ class _ProfileIcon extends StatelessWidget {
               : null,
           child: IconButton(
             onPressed: () => Scaffold.of(context).openDrawer(),
-            tooltip: context.l10n.openProfile,
+            tooltip: context.l10n.openMenu,
             icon: const Icon(LucideIcons.user),
           ),
         ),
@@ -176,7 +177,10 @@ class _SearchPanel extends ConsumerWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 6,
                 children: [
-                  Text(search?.from.name ?? '…', style: text.titleMedium),
+                  Text(
+                    search == null ? '…' : context.stopName(search.from),
+                    style: text.titleMedium,
+                  ),
                   IconButton(
                     onPressed: search == null
                         ? null
@@ -184,7 +188,10 @@ class _SearchPanel extends ConsumerWidget {
                     tooltip: l10n.swapStops,
                     icon: const Icon(LucideIcons.arrowLeftRight, size: 20),
                   ),
-                  Text(search?.to.name ?? '…', style: text.titleMedium),
+                  Text(
+                    search == null ? '…' : context.stopName(search.to),
+                    style: text.titleMedium,
+                  ),
                 ],
               ),
               const SizedBox(height: 14),
@@ -225,19 +232,13 @@ class _Wallet extends ConsumerWidget {
       };
 }
 
-class _HistoryPanel extends ConsumerStatefulWidget {
+class _HistoryPanel extends ConsumerWidget {
   const _HistoryPanel();
 
-  @override
-  ConsumerState<_HistoryPanel> createState() => _HistoryPanelState();
-}
-
-class _HistoryPanelState extends ConsumerState<_HistoryPanel> {
   static const _short = 3;
-  var _showAll = false;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final history = ref.watch(historyProvider).value ?? const <Booking>[];
@@ -266,55 +267,12 @@ class _HistoryPanelState extends ConsumerState<_HistoryPanel> {
                 ),
               )
             else
-              for (final booking in _showAll ? history : history.take(_short))
-                _HistoryRow(booking),
+              for (final booking in history.take(_short)) HistoryRow(booking),
             if (history.length > _short)
               TextButton(
-                onPressed: () => setState(() => _showAll = !_showAll),
-                child: Text(_showAll ? l10n.showLess : l10n.showAll),
+                onPressed: () => context.go('/history'),
+                child: Text(l10n.showAll),
               ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _HistoryRow extends StatelessWidget {
-  const _HistoryRow(this.booking);
-
-  final Booking booking;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final text = Theme.of(context).textTheme;
-    final isCanceled = booking.status == BookingStatus.canceled;
-    return InkWell(
-      onTap: () => context.go('/bookings/${booking.code}'),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-        child: Row(
-          children: [
-            Icon(
-              isCanceled ? LucideIcons.circleX : LucideIcons.circleCheck,
-              size: 22,
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(booking.trip.routeName, style: text.titleMedium),
-                  Text(
-                    '${context.formatDay(booking.trip.departure)}, '
-                    '${isCanceled ? l10n.canceled : l10n.price(booking.total)}',
-                    style: text.bodyMedium,
-                  ),
-                ],
-              ),
-            ),
-            const Icon(LucideIcons.chevronRight, size: 20),
           ],
         ),
       ),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:naqlplus/data/models/stop.dart';
 import 'package:naqlplus/data/models/trip.dart';
 import 'package:naqlplus/data/repositories/trip_repository.dart';
+import 'package:naqlplus/features/history/history_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
@@ -61,10 +62,11 @@ void main() {
       find.text('Your trips will appear here after you travel.'),
     );
 
-    await tester.tap(find.byTooltip('Open profile'));
-    await tester.pumpAndSettle();
+    await openMenu(tester, 'Profile');
     expect(find.text('@yanis.dz'), findsOneWidget);
     expect(find.text('0661 22 33 44'), findsOneWidget);
+    expect(find.textContaining('Every route you travel'), findsOneWidget);
+    expect(find.text('Nothing booked yet'), findsOneWidget);
   });
 
   testWidgets('refuses a username that is taken', (tester) async {
@@ -81,12 +83,12 @@ void main() {
     );
   });
 
-  testWidgets('profile icon stays put, a swipe opens it, and logs out', (
+  testWidgets('the icon stays put, a swipe opens the side bar, and logs out', (
     tester,
   ) async {
     await openApp(tester);
     await logInDemo(tester);
-    final icon = find.byTooltip('Open profile');
+    final icon = find.byTooltip('Open menu');
     final before = tester.getCenter(icon);
     await tester.drag(find.byType(ListView), const Offset(0, -400));
     await tester.pumpAndSettle();
@@ -96,18 +98,106 @@ void main() {
     await tester.dragFrom(const Offset(120, 500), const Offset(280, 0));
     await tester.pumpAndSettle();
     expect(find.text('@amina'), findsOneWidget);
+    expect(find.text('2 saved'), findsOneWidget);
+    expect(find.text('Mostly Algiers'), findsOneWidget);
 
-    // Android's Back button only closes the profile.
+    // Android's Back button only closes the side bar.
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('@amina'), findsNothing);
     expect(icon, findsOneWidget);
 
-    await tester.tap(icon);
-    await tester.pumpAndSettle();
+    await openMenu(tester, 'Profile');
+    // Five finished trips. The canceled one does not count.
+    expect(find.textContaining('5 trips between 4 towns'), findsOneWidget);
+    expect(find.text('Tomorrow, 07:00'), findsOneWidget);
     await tester.tap(find.text('Log out'));
     await tester.pumpAndSettle();
     expect(find.text('Try the demo account'), findsOneWidget);
+  });
+
+  testWidgets('the next trip on the profile opens its booking', (tester) async {
+    await openApp(tester);
+    await logInDemo(tester);
+    await openMenu(tester, 'Profile');
+    await tester.tap(find.text('Your next trip'));
+    await tester.pumpAndSettle();
+    expect(find.text('NQ-4821'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Log out'), findsOneWidget);
+  });
+
+  testWidgets('history lists every past trip', (tester) async {
+    await openApp(tester);
+    await logInDemo(tester);
+    await openMenu(tester, 'History');
+    expect(find.byType(HistoryRow), findsNWidgets(6));
+    await tapText(tester, 'Tipaza – Algiers');
+    expect(find.text('Canceled'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.byType(HistoryRow), findsNWidgets(6));
+  });
+
+  testWidgets('saves a bus with the heart, and removes it', (tester) async {
+    await openApp(tester);
+    await logInDemo(tester);
+    // Tomorrow at 08:00, not booked and not saved yet.
+    await tapText(tester, '08:00');
+    await tapText(tester, 'See trip');
+    await tester.tap(find.byTooltip('Save this bus'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Remove this bus from favorites'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, 5000));
+    await tester.pumpAndSettle();
+
+    await openMenu(tester, 'Favorite buses');
+    expect(find.text('08:00'), findsOneWidget);
+    await tapText(tester, 'See trip');
+    await tester.tap(find.byTooltip('Remove this bus from favorites'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('08:00'), findsNothing);
+    expect(find.text('07:30'), findsOneWidget);
+  });
+
+  testWidgets('a frequent destination fills in the search', (tester) async {
+    await openApp(tester);
+    await logInDemo(tester);
+    await openMenu(tester, 'Frequent destinations');
+    expect(find.text('3 trips, last time from Boumerdès'), findsOneWidget);
+    await tapText(tester, 'Bouira');
+    expect(find.text('Leaving from'), findsOneWidget);
+    expect(find.text('Algiers'), findsOneWidget);
+    expect(find.text('Bouira'), findsOneWidget);
+  });
+
+  testWidgets('changes language, right to left, and remembers it', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await logInDemo(tester);
+    await tester.tap(find.byTooltip('Open menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Français'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bus favoris'), findsOneWidget);
+    expect(find.text('Surtout Alger'), findsOneWidget);
+
+    await tester.tap(find.text('العربية'));
+    await tester.pumpAndSettle();
+    final title = find.text('الحافلات المفضلة');
+    expect(title, findsOneWidget);
+    expect(Directionality.of(tester.element(title)), TextDirection.rtl);
+
+    await tester.pumpWidget(const SizedBox());
+    await openApp(tester);
+    expect(find.text('تسجيل الدخول'), findsOneWidget);
   });
 
   testWidgets('from login to arrival', (tester) async {

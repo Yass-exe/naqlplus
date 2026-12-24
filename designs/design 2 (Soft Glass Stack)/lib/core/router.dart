@@ -8,7 +8,11 @@ import '../features/auth/register_screen.dart';
 import '../features/auth/welcome_screen.dart';
 import '../features/bookings/booking_screen.dart';
 import '../features/bookings/travel_screen.dart';
+import '../features/destinations/destinations_screen.dart';
+import '../features/favorites/favorites_screen.dart';
+import '../features/history/history_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/profile/profile_page.dart';
 import '../features/search/results_screen.dart';
 import '../features/search/search_screen.dart';
 import '../features/trips/trip_details_screen.dart';
@@ -44,6 +48,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                 builder: (_, _) => const ResultsScreen(),
               ),
             ],
+          ),
+          GoRoute(path: 'profile', builder: (_, _) => const ProfilePage()),
+          GoRoute(path: 'history', builder: (_, _) => const HistoryScreen()),
+          GoRoute(
+            path: 'favorites',
+            builder: (_, _) => const FavoritesScreen(),
+          ),
+          GoRoute(
+            path: 'destinations',
+            builder: (_, _) => const DestinationsScreen(),
           ),
           GoRoute(
             path: 'trips/:id',

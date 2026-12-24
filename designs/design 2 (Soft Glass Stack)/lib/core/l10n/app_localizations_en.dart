@@ -231,18 +231,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get letsGo => 'Let\'s go';
 
   @override
-  String get openProfile => 'Open profile';
-
-  @override
-  String get closeProfile => 'Close profile';
-
-  @override
-  String get profile => 'Profile';
-
-  @override
-  String get tripsTaken => 'Trips taken';
-
-  @override
   String get logOut => 'Log out';
 
   @override
@@ -253,9 +241,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showAll => 'Show all';
-
-  @override
-  String get showLess => 'Show less';
 
   @override
   String get completed => 'Completed';
@@ -448,4 +433,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$amountString DA in cash';
   }
+
+  @override
+  String get travelMap => 'Map of the routes you have traveled';
+
+  @override
+  String get travelEmpty =>
+      'Every route you travel will be\ndrawn on this map.';
+
+  @override
+  String travelTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips',
+      one: '1 trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String travelTowns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count towns',
+      one: '1 town',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String travelSummary(String trips, String towns, int hours, int minutes) {
+    return '$trips between $towns\n$hours h $minutes min on the road';
+  }
+
+  @override
+  String get nextTrip => 'Your next trip';
+
+  @override
+  String get noNextTrip => 'Nothing booked yet';
+
+  @override
+  String get openMenu => 'Open menu';
+
+  @override
+  String get closeMenu => 'Close menu';
+
+  @override
+  String get menuProfile => 'Profile';
+
+  @override
+  String get menuHistory => 'History';
+
+  @override
+  String get menuFavorites => 'Favorite buses';
+
+  @override
+  String get menuFrequent => 'Frequent destinations';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String savedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved',
+      zero: 'None saved yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mostly(String place) {
+    return 'Mostly $place';
+  }
+
+  @override
+  String get noTravelYet => 'No trips yet';
+
+  @override
+  String get favoritesEmptyTitle => 'No favorite buses yet';
+
+  @override
+  String get favoritesEmptyBody =>
+      'Tap the heart on a trip to find that bus again here.';
+
+  @override
+  String get favoritesBody => 'The next departure of each bus you saved.';
+
+  @override
+  String get addFavorite => 'Save this bus';
+
+  @override
+  String get removeFavorite => 'Remove this bus from favorites';
+
+  @override
+  String get frequentBody => 'Choose a place and pick your day.';
+
+  @override
+  String get frequentEmpty => 'The places you travel to most will appear here.';
+
+  @override
+  String frequentDetail(String trips, String place) {
+    return '$trips, last time from $place';
+  }
+
+  @override
+  String get minibus => 'Minibus';
+
+  @override
+  String get coach => 'Coach';
 }

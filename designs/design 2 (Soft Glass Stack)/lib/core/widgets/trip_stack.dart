@@ -107,7 +107,10 @@ class _StackCardView extends StatelessWidget {
                             style: text.titleMedium,
                           ),
                         ] else
-                          Text(trip.routeName, style: text.bodyLarge),
+                          Text(
+                            context.routeName(trip.from, trip.to),
+                            style: text.bodyLarge,
+                          ),
                       ],
                     ),
                   ),
@@ -166,7 +169,7 @@ class _OpenPart extends StatelessWidget {
                 SeatsBadge(trip.seatsLeft),
                 if (showPrice)
                   Text(
-                    l10n.vehicleSeats(trip.vehicle, trip.capacity),
+                    l10n.vehicleSeats(context.vehicleName(trip), trip.capacity),
                     style: text.bodyLarge,
                   )
                 else
@@ -178,9 +181,9 @@ class _OpenPart extends StatelessWidget {
           Text(
             showPrice
                 ? '${context.formatTime(trip.departure)}'
-                      ' – ${context.formatTime(trip.arrival)}, '
+                      ' – ${context.formatTime(trip.arrival)}${context.comma}'
                       '${l10n.duration(trip.duration.inMinutes)}'
-                : '${context.formatDay(trip.departure)}, ${trip.operatorName}',
+                : '${context.formatDay(trip.departure)}${context.comma}${trip.operatorName}',
             style: text.bodyLarge,
             textAlign: TextAlign.center,
           ),

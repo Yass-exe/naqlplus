@@ -1,10 +1,29 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/models/stop.dart';
+import '../data/models/trip.dart';
 import 'l10n/app_localizations.dart';
 
 extension AppFormatting on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
+
+  /// Between two facts on one line. Arabic has its own comma.
+  String get comma => l10n.localeName == 'ar' ? '، ' : ', ';
+
+  String stopName(Stop stop) => stop.nameIn(l10n.localeName);
+
+  /// Such as "Boumerdès – Tizi Ouzou". Never breaks a line inside a name.
+  String routeName(Stop from, Stop to) => [
+    from,
+    to,
+  ].map((stop) => stopName(stop).replaceAll(' ', '\u00a0')).join(' – ');
+
+  String vehicleName(Trip trip) => switch (trip.vehicle) {
+    'Minibus' => l10n.minibus,
+    'Coach' => l10n.coach,
+    final other => other,
+  };
 
   String formatTime(DateTime time) =>
       DateFormat.Hm(l10n.localeName).format(time);

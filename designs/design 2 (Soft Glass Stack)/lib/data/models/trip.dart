@@ -34,11 +34,9 @@ class Trip {
   /// Points of the line drawn on the map, from departure to destination.
   final List<LatLng> path;
 
-  /// Such as "Boumerdès – Tizi Ouzou". Never breaks a line inside a name.
-  String get routeName => routeNameOf(from, to);
-
-  static String routeNameOf(Stop from, Stop to) =>
-      [from, to].map((stop) => stop.name.replaceAll(' ', '\u00a0')).join(' – ');
+  /// The same bus on every day: route, operator and time.
+  String get lineId =>
+      '${from.id}-${to.id}-$operatorName-${departure.hour}-${departure.minute}';
 
   bool get isFull => seatsLeft == 0;
   Duration get duration => arrival.difference(departure);

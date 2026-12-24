@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'fake/fake_auth_repository.dart';
 import 'fake/fake_booking_repository.dart';
+import 'fake/fake_favorite_repository.dart';
 import 'fake/fake_trip_repository.dart';
 import 'models/booking.dart';
 import 'models/passenger.dart';
@@ -9,6 +10,7 @@ import 'models/stop.dart';
 import 'models/trip.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/booking_repository.dart';
+import 'repositories/favorite_repository.dart';
 import 'repositories/trip_repository.dart';
 
 // ---- Where the data comes from. Only this part changes for the backend. ----
@@ -34,6 +36,13 @@ final tripRepositoryProvider = Provider<TripRepository>(
 
 final bookingRepositoryProvider = Provider<BookingRepository>(
   (ref) => FakeBookingRepository(
+    ref.watch(_fakeTripsProvider),
+    delay: ref.watch(fakeDelayProvider),
+  ),
+);
+
+final favoriteRepositoryProvider = Provider<FavoriteRepository>(
+  (ref) => FakeFavoriteRepository(
     ref.watch(_fakeTripsProvider),
     delay: ref.watch(fakeDelayProvider),
   ),
@@ -183,6 +192,7 @@ class BookingsNotifier extends AsyncNotifier<List<Booking>> {
     ref.invalidate(tripProvider);
     ref.invalidate(searchResultsProvider);
     ref.invalidate(tomorrowTripsProvider);
+    ref.invalidate(favoriteTripsProvider);
     final passenger = ref.read(sessionProvider);
     if (passenger == null) return;
     state = AsyncData(await _repository.bookingsOf(passenger.username));
@@ -208,6 +218,86 @@ final historyProvider = Provider<AsyncValue<List<Booking>>>((ref) {
             bookings.where((booking) => !booking.isUpcoming(now)).toList()
               ..sort((a, b) => b.trip.departure.compareTo(a.trip.departure)),
       );
+});
+
+/// Where the passenger goes most, with the stop they last left from.
+typedef FrequentDestination = ({Stop from, Stop to, int trips});
+
+/// Counted from finished and upcoming trips, most visited first.
+final frequentDestinationsProvider =
+    Provider<AsyncValue<List<FrequentDestination>>>(
+      (ref) => ref.watch(bookingsProvider).whenData((bookings) {
+        final latestFirst = [
+          for (final booking in bookings)
+            if (booking.status != BookingStatus.canceled) booking.trip,
+        ]..sort((a, b) => b.departure.compareTo(a.departure));
+        final byStop = <String, FrequentDestination>{};
+        for (final trip in latestFirst) {
+          final known = byStop[trip.to.id];
+          byStop[trip.to.id] = (
+            from: known?.from ?? trip.from,
+            to: trip.to,
+            trips: (known?.trips ?? 0) + 1,
+          );
+        }
+        // Dart's sort may reorder equal items, so the name settles ties.
+        return byStop.values.toList()..sort((a, b) {
+          final byCount = b.trips.compareTo(a.trips);
+          return byCount != 0 ? byCount : a.to.id.compareTo(b.to.id);
+        });
+      }),
+    );
+
+// ---- Favorite buses ----
+
+final favoritesProvider = AsyncNotifierProvider<FavoritesNotifier, List<Trip>>(
+  FavoritesNotifier.new,
+);
+
+class FavoritesNotifier extends AsyncNotifier<List<Trip>> {
+  @override
+  Future<List<Trip>> build() async {
+    final passenger = ref.watch(sessionProvider);
+    if (passenger == null) return const [];
+    return ref
+        .watch(favoriteRepositoryProvider)
+        .favoritesOf(passenger.username);
+  }
+
+  Future<void> toggle(Trip trip) async {
+    final username = ref.read(sessionProvider)!.username;
+    final repository = ref.read(favoriteRepositoryProvider);
+    final isSaved = (await future).any((saved) => saved.lineId == trip.lineId);
+    if (isSaved) {
+      await repository.remove(username, trip.lineId);
+    } else {
+      await repository.add(username, trip);
+    }
+    state = AsyncData(await repository.favoritesOf(username));
+  }
+}
+
+/// The next departure of every favorite bus.
+final favoriteTripsProvider = FutureProvider<List<Trip>>((ref) async {
+  final favorites = await ref.watch(favoritesProvider.future);
+  final repository = ref.watch(tripRepositoryProvider);
+  final now = ref.watch(clockProvider)();
+
+  Future<Trip?> next(Trip favorite) async {
+    for (var days = 0; days < 7; days++) {
+      final trips = await repository.search(
+        fromId: favorite.from.id,
+        toId: favorite.to.id,
+        day: DateTime(now.year, now.month, now.day + days),
+      );
+      for (final trip in trips) {
+        if (trip.lineId == favorite.lineId) return trip;
+      }
+    }
+    return null;
+  }
+
+  return (await favorites.map(next).wait).nonNulls.toList();
 });
 
 // ---- The stack on the home screen ----

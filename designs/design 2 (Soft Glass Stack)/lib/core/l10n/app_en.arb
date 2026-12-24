@@ -149,15 +149,10 @@
   "errorGeneral": "Something went wrong. Try again.",
   "welcomeBody": "Your next seat is a few taps away.",
   "letsGo": "Let's go",
-  "openProfile": "Open profile",
-  "closeProfile": "Close profile",
-  "profile": "Profile",
-  "tripsTaken": "Trips taken",
   "logOut": "Log out",
   "history": "Your past trips",
   "historyEmpty": "Your trips will appear here after you travel.",
   "showAll": "Show all",
-  "showLess": "Show less",
   "completed": "Completed",
   "canceled": "Canceled",
   "chooseFrom": "Leaving from",
@@ -283,5 +278,86 @@
         "format": "decimalPattern"
       }
     }
-  }
+  },
+  "travelMap": "Map of the routes you have traveled",
+  "travelEmpty": "Every route you travel will be\ndrawn on this map.",
+  "travelTrips": "{count, plural, =1{1 trip} other{{count} trips}}",
+  "@travelTrips": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "travelTowns": "{count, plural, =1{1 town} other{{count} towns}}",
+  "@travelTowns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "travelSummary": "{trips} between {towns}\n{hours} h {minutes} min on the road",
+  "@travelSummary": {
+    "placeholders": {
+      "trips": {
+        "type": "String"
+      },
+      "towns": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nextTrip": "Your next trip",
+  "noNextTrip": "Nothing booked yet",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "menuProfile": "Profile",
+  "menuHistory": "History",
+  "menuFavorites": "Favorite buses",
+  "menuFrequent": "Frequent destinations",
+  "language": "Language",
+  "savedCount": "{count, plural, =0{None saved yet} other{{count} saved}}",
+  "@savedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mostly": "Mostly {place}",
+  "@mostly": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "noTravelYet": "No trips yet",
+  "favoritesEmptyTitle": "No favorite buses yet",
+  "favoritesEmptyBody": "Tap the heart on a trip to find that bus again here.",
+  "favoritesBody": "The next departure of each bus you saved.",
+  "addFavorite": "Save this bus",
+  "removeFavorite": "Remove this bus from favorites",
+  "frequentBody": "Choose a place and pick your day.",
+  "frequentEmpty": "The places you travel to most will appear here.",
+  "frequentDetail": "{trips}, last time from {place}",
+  "@frequentDetail": {
+    "placeholders": {
+      "trips": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "minibus": "Minibus",
+  "coach": "Coach"
 }

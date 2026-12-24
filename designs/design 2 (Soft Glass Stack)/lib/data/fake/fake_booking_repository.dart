@@ -49,6 +49,8 @@ class FakeBookingRepository implements BookingRepository {
         status: BookingStatus.canceled,
       ),
       demo('NQ-4603', -17, 'algiers', 'bouira', 0),
+      demo('NQ-4588', -19, 'boumerdes', 'algiers', 0),
+      demo('NQ-4540', -26, 'boumerdes', 'algiers', 1),
     ];
   }
 

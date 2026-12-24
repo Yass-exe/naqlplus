@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/formatting.dart';
 import '../../core/widgets/glass_page.dart';
 import '../../core/widgets/load_error.dart';
+import '../../core/widgets/pick_chip.dart';
 import '../../data/providers.dart';
 import 'stop_picker.dart';
 
@@ -65,7 +66,7 @@ class _SearchForm extends ConsumerWidget {
         const SizedBox(height: 22),
         _StopField(
           label: l10n.chooseFrom,
-          value: search.from.name,
+          value: context.stopName(search.from),
           icon: LucideIcons.circle,
           onTap: () async {
             final stop = await pickStop(context, title: l10n.chooseFrom);
@@ -79,7 +80,7 @@ class _SearchForm extends ConsumerWidget {
         ),
         _StopField(
           label: l10n.chooseTo,
-          value: search.to.name,
+          value: context.stopName(search.to),
           icon: LucideIcons.mapPin,
           onTap: () async {
             final stop = await pickStop(context, title: l10n.chooseTo);
@@ -94,17 +95,17 @@ class _SearchForm extends ConsumerWidget {
           spacing: 8,
           runSpacing: 4,
           children: [
-            _DayChip(
+            PickChip(
               label: l10n.today,
               isSelected: search.day == today,
               onTap: () => notifier.change(day: today),
             ),
-            _DayChip(
+            PickChip(
               label: l10n.tomorrow,
               isSelected: search.day == tomorrow,
               onTap: () => notifier.change(day: tomorrow),
             ),
-            _DayChip(
+            PickChip(
               label: isOtherDay ? context.formatDay(search.day) : l10n.otherDay,
               isSelected: isOtherDay,
               onTap: pickDay,
@@ -120,32 +121,6 @@ class _SearchForm extends ConsumerWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _DayChip extends StatelessWidget {
-  const _DayChip({
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return ChoiceChip(
-      label: Text(label),
-      labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-        fontWeight: FontWeight.w600,
-        color: isSelected ? colors.onPrimary : colors.onSurface,
-      ),
-      selected: isSelected,
-      onSelected: (_) => onTap(),
     );
   }
 }
