@@ -1,5 +1,7 @@
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/trip.dart';
@@ -13,6 +15,7 @@ class RouteMap extends ConsumerWidget {
     required this.trip,
     this.padding = const EdgeInsets.all(48),
     this.creditCentred = false,
+    this.progress,
     super.key,
   });
 
@@ -23,6 +26,20 @@ class RouteMap extends ConsumerWidget {
 
   /// Keeps the map credit clear of rounded corners.
   final bool creditCentred;
+
+  /// Draws a bus on the line: 0 is the departure, 1 the destination.
+  final double? progress;
+
+  LatLng _busPosition(double progress) {
+    final place = progress.clamp(0, 1) * (trip.path.length - 1);
+    final index = place.floor().clamp(0, trip.path.length - 2);
+    final (a, b) = (trip.path[index], trip.path[index + 1]);
+    final part = place - index;
+    return LatLng(
+      a.latitude + (b.latitude - a.latitude) * part,
+      a.longitude + (b.longitude - a.longitude) * part,
+    );
+  }
 
   // Removes most colour from the tiles and tints them to match the theme.
   static const _lightTiles = ColorFilter.matrix([
@@ -91,6 +108,27 @@ class RouteMap extends ConsumerWidget {
                 height: 20,
                 child: _StopDot(fill: colors.primary),
               ),
+              if (progress case final progress?)
+                Marker(
+                  point: _busPosition(progress),
+                  width: 40,
+                  height: 40,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.tertiaryContainer,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: colors.surfaceContainerLowest,
+                        width: 3,
+                      ),
+                    ),
+                    child: Icon(
+                      LucideIcons.bus,
+                      size: 20,
+                      color: colors.onTertiaryContainer,
+                    ),
+                  ),
+                ),
             ],
           ),
           if (showTiles)

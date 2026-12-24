@@ -14,6 +14,8 @@ abstract final class AppTheme {
       onPrimaryContainer: const Color(0xFF0B2B41),
       secondaryContainer: const Color(0xFFD5E6F1),
       onSecondaryContainer: const Color(0xFF143750),
+      // The passenger's name, and nothing else.
+      tertiary: const Color(0xFF9A4300),
       tertiaryContainer: const Color(0xFFFFD3A8),
       onTertiaryContainer: const Color(0xFF4D2800),
       surface: const Color(0xFFDCE9F1),
@@ -36,6 +38,7 @@ abstract final class AppTheme {
       onPrimaryContainer: const Color(0xFFD8EDFA),
       secondaryContainer: const Color(0xFF2A4A5F),
       onSecondaryContainer: const Color(0xFFD8EDFA),
+      tertiary: const Color(0xFFFFB877),
       tertiaryContainer: const Color(0xFF71431A),
       onTertiaryContainer: const Color(0xFFFFE0C2),
       surface: const Color(0xFF0B1A25),
@@ -52,6 +55,12 @@ abstract final class AppTheme {
       defaultRadius: 24,
       filledButtonRadius: 28,
       buttonMinSize: Size(64, 56),
+      inputDecoratorIsFilled: true,
+      inputDecoratorSchemeColor: SchemeColor.surfaceContainerLowest,
+      inputDecoratorBackgroundAlpha: 178,
+      inputDecoratorBorderType: FlexInputBorderType.outline,
+      inputDecoratorRadius: 24,
+      inputDecoratorUnfocusedHasBorder: false,
     );
     final base = scheme.brightness == Brightness.light
         ? FlexThemeData.light(
@@ -68,6 +77,39 @@ abstract final class AppTheme {
           );
     final text = base.textTheme;
     return base.copyWith(
+      // The chosen day and the chosen order are filled, like main buttons.
+      chipTheme: base.chipTheme.copyWith(
+        color: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? scheme.primary
+              : scheme.surfaceContainerLowest.withValues(alpha: 0.7),
+        ),
+        checkmarkColor: scheme.onPrimary,
+        side: BorderSide.none,
+      ),
+      dialogTheme: base.dialogTheme.copyWith(
+        backgroundColor: scheme.surfaceContainerLowest,
+        titleTextStyle: _headline(
+          text.titleLarge,
+          20,
+          500,
+        )?.copyWith(color: scheme.onSurface),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: scheme.onSurface,
+        contentTextStyle: text.bodyLarge?.copyWith(color: scheme.surface),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          backgroundColor: scheme.surfaceContainerLowest.withValues(alpha: 0.7),
+          foregroundColor: scheme.onSurface,
+          selectedBackgroundColor: scheme.primary,
+          selectedForegroundColor: scheme.onPrimary,
+          side: BorderSide.none,
+        ),
+      ),
       textTheme: text.copyWith(
         displaySmall: _headline(text.displaySmall, 36, 500),
         headlineMedium: _headline(text.headlineMedium, 27, 500),

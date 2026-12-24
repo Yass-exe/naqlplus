@@ -49,13 +49,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get findTrip => 'Find a trip';
 
   @override
-  String get yourNextTrip => 'Your next trip';
-
-  @override
   String get seatBooked => 'Seat booked';
-
-  @override
-  String get leavingTomorrow => 'Leaving tomorrow';
 
   @override
   String get groupTitle => 'Go together';
@@ -88,7 +82,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get perSeat => 'per seat';
+  String get perSeat => 'Per seat';
 
   @override
   String seatsLeft(int count) {
@@ -124,9 +118,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bookSeat => 'Book a seat';
-
-  @override
   String get tripFull => 'This trip is full';
 
   @override
@@ -150,16 +141,311 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeTrip => 'See trip';
 
   @override
-  String get showMap => 'Show map';
+  String get logIn => 'Log in';
 
   @override
-  String get showTicket => 'Show ticket';
+  String get logInTitle => 'Welcome to NaqlPlus';
 
   @override
-  String get nextCard => 'Next trip';
+  String get logInBody => 'Log in to find your next trip.';
 
   @override
-  String cardPosition(int index, int total) {
-    return '$index of $total';
+  String get loginField => 'Phone or username';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get useDemo => 'Try the demo account';
+
+  @override
+  String get noAccount => 'New here? Create an account';
+
+  @override
+  String get haveAccount => 'Already have an account? Log in';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String welcomeName(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String get yourNameHere => 'your name';
+
+  @override
+  String get nameField => 'What should we call you?';
+
+  @override
+  String get usernameField => 'Username';
+
+  @override
+  String get phoneField => 'Phone number';
+
+  @override
+  String get phoneHint => '0550 12 34 56';
+
+  @override
+  String get passwordHelp => 'At least 8 characters';
+
+  @override
+  String get errorRequired => 'Fill this in to continue.';
+
+  @override
+  String get errorName => 'Use between 2 and 24 characters.';
+
+  @override
+  String get errorUsername =>
+      'Use 3 to 20 letters, numbers, dots or underscores.';
+
+  @override
+  String get errorPhone => 'Enter 10 digits starting with 05, 06 or 07.';
+
+  @override
+  String get errorPassword => 'Use at least 8 characters.';
+
+  @override
+  String get errorWrongLogin => 'That login and password don\'t match.';
+
+  @override
+  String get errorUsernameTaken => 'This username is taken. Try another one.';
+
+  @override
+  String get errorPhoneTaken => 'This phone number already has an account.';
+
+  @override
+  String get errorGeneral => 'Something went wrong. Try again.';
+
+  @override
+  String get welcomeBody => 'Your next seat is a few taps away.';
+
+  @override
+  String get letsGo => 'Let\'s go';
+
+  @override
+  String get openProfile => 'Open profile';
+
+  @override
+  String get closeProfile => 'Close profile';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get tripsTaken => 'Trips taken';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get history => 'Your past trips';
+
+  @override
+  String get historyEmpty => 'Your trips will appear here after you travel.';
+
+  @override
+  String get showAll => 'Show all';
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get canceled => 'Canceled';
+
+  @override
+  String get chooseFrom => 'Leaving from';
+
+  @override
+  String get chooseTo => 'Going to';
+
+  @override
+  String get findPlace => 'Find a place';
+
+  @override
+  String get noPlace => 'No stop with that name.';
+
+  @override
+  String get when => 'When';
+
+  @override
+  String get otherDay => 'Other day';
+
+  @override
+  String get seeBuses => 'See buses';
+
+  @override
+  String busCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count buses',
+      one: '1 bus',
+      zero: 'no buses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sortTime => 'Time';
+
+  @override
+  String get sortPrice => 'Price';
+
+  @override
+  String get noTripsTitle => 'No trips this time';
+
+  @override
+  String noTripsBody(String from, String to) {
+    return 'No bus goes from $from to $to on this day. Try another day or another stop.';
+  }
+
+  @override
+  String get changeSearch => 'Change my search';
+
+  @override
+  String get places => 'Places';
+
+  @override
+  String get fewerPlaces => 'One place less';
+
+  @override
+  String get morePlaces => 'One place more';
+
+  @override
+  String placeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get freeCancelOver => 'Free cancellation has ended for this trip.';
+
+  @override
+  String bookPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Book $count seats',
+      one: 'Book 1 seat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seatsGone => 'Someone just took those seats. Check what is left.';
+
+  @override
+  String bookedTitle(String name) {
+    return 'You\'re booked, $name';
+  }
+
+  @override
+  String get bookingTitle => 'Your booking';
+
+  @override
+  String get showCode => 'Show this code to the driver';
+
+  @override
+  String get seeBooking => 'See booking';
+
+  @override
+  String get backHome => 'Back to home';
+
+  @override
+  String get cancelBooking => 'Cancel booking';
+
+  @override
+  String get cancelQuestion => 'Cancel this booking?';
+
+  @override
+  String get cancelExplain => 'Your seats go back on sale. It\'s free.';
+
+  @override
+  String get keepBooking => 'Keep it';
+
+  @override
+  String get bookingCanceled => 'Booking canceled.';
+
+  @override
+  String get tooLate => 'It\'s too late to cancel this trip.';
+
+  @override
+  String get bookingNotFound => 'We couldn\'t find this booking.';
+
+  @override
+  String get travelAgain => 'Travel this route again';
+
+  @override
+  String get previewTravel => 'Preview travel day';
+
+  @override
+  String get stageBoarding => 'Time to board';
+
+  @override
+  String stageBoardingBody(String vehicle, String place, String time) {
+    return 'Your $vehicle leaves $place at $time.';
+  }
+
+  @override
+  String get stageOnWay => 'On the way';
+
+  @override
+  String stageOnWayBody(String place, String time) {
+    return 'You arrive in $place around $time.';
+  }
+
+  @override
+  String get stageArrived => 'You\'ve arrived';
+
+  @override
+  String stageArrivedBody(String place) {
+    return 'Welcome to $place.';
+  }
+
+  @override
+  String get stepBoard => 'Board';
+
+  @override
+  String get stepRide => 'Ride';
+
+  @override
+  String get stepArrive => 'Arrive';
+
+  @override
+  String get demoNext => 'Demo: next step';
+
+  @override
+  String get demoNote =>
+      'This is a demo. It follows the timetable, not the live position of the bus.';
+
+  @override
+  String get finishTrip => 'Finish trip';
+
+  @override
+  String payDriver(int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString DA in cash';
   }
 }

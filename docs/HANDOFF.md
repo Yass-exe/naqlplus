@@ -1,0 +1,122 @@
+# NaqlPlus: where we are
+
+Last updated: 2026-12-23. Read this first in a new session.
+
+## The project
+
+A mobile app connecting passengers in Algeria with approved transport operators. Two services: **daily commuter trips** and **group trips on request**. Three roles: passenger, operator, admin.
+
+- Bachelor's thesis demo first, meant to be proposed for government use. 4 to 6 months available.
+- Thesis document: `~/Documents/NaqlPlus_Memoire.docx`
+- Requirements note: `~/obsidian/studies/naqlplus requirments.md`
+
+## Next step
+
+**The Soft Glass design (design 2) now has the full passenger journey, on fake data.** Try it, then confirm it as the final design. Until then nothing is final.
+
+Built: log in, create account, welcome page, home with past trips, profile panel, search, results sorted by time or price, no-trips page, trip details with places and total, booking, free cancellation until 2 hours before, and a demo of the travel day.
+Not built: group trips (the button shows a message), operator and admin screens, Arabic and French.
+
+- Demo account: username `amina`, password `demo1234`, or the demo button.
+- Accounts and bookings are lost when the app closes. That is normal until the backend exists.
+- The work belongs on the branch `design-2-soft-glass`. A copy of the code is in `~/naqlplus-soft-glass-update/`; delete it once it is committed.
+
+Once chosen:
+1. Move that design into `naqlplus/`, the main app. Set its app ID back to `dz.naqlplus.app` and its name back to `NaqlPlus`.
+2. Delete `designs/`, after confirming (4 GB or more, almost all build files).
+3. Merge into `main`.
+4. Start Stage 1.
+
+## Decisions made
+
+- **Frontend first**, on fake data. Backend later: Java, Spring Boot and PostgreSQL. The frontend and Flutter are confirmed; the backend stack was proposed and not objected to.
+- **No Supabase.** Personal data should stay in Algeria. No source was found confirming that Algeria blocks it, so don't claim that in the thesis.
+- **Claude writes the code and explains it**, so it can be defended in front of the jury.
+- Material 3. The colours and button styles of all four designs are liked and should stay.
+- Version 1 uses cash payment. No online payment, live GPS or seat selection.
+
+Proposed rules, not confirmed one by one:
+- Free cancellation until 2 hours before a daily trip, 48 hours before a group trip
+- Daily requests grouped by same pickup, same destination, same 30-minute window
+- Operators can't publish before admin approval
+- Passengers book a place, not a seat number
+
+## The four designs
+
+In `designs/`. Each is a complete Flutter project and installs as its own app.
+
+| Folder | Personality | Map |
+|---|---|---|
+| `design 1 (Mono Cards)` | A ticket in your hand | On the back of the ticket |
+| `design 2 (Soft Glass Stack)` | A window seat | In a rounded window |
+| `design 3 (Map First Bento)` | A control board | It is the screen |
+| `design 4 (Warm Editorial)` | A travel magazine | Full-width picture |
+
+`naqlplus/` still holds the first version of the Warm Editorial design, unchanged since the theme switch was added.
+
+**Built in each:** Home, Trip details, light and dark theme switch that is remembered.
+**Not built yet:** search, booking and group trips, except in design 2, which has everything except group trips.
+
+## Stages
+
+- [x] 0. Foundation and style sample (waiting for the design choice)
+- [ ] 1. Accounts: welcome, register, log in, profile, three roles
+- [ ] 2. Passenger, daily trips: search, booking, my bookings, cancel
+- [ ] 3. Passenger, group trips, daily requests, monthly subscription
+- [ ] 4. Operator: vehicles, trips, bookings, demand, offers
+- [ ] 5. Admin and in-app notifications
+- [ ] 6. Polish: empty and error screens, Arabic right-to-left, French, thesis screenshots
+- [ ] Later: backend, as a separate plan
+
+Full plan: `~/.claude/plans/cozy-zooming-dahl-of-8f2688a0-4e71-4420-badb-cd32cf44ebf6.md`
+
+## Git
+
+_Updated 2026-12-23: the branches are now `main` and one per design (`design-1-mono-cards`, `design-2-soft-glass`, `design-3-map-first`, `design-4-warm-editorial`), all on GitHub. The table below is the older layout._
+
+| Branch | Contains |
+|---|---|
+| `main` | README only. The only branch on GitHub |
+| `stage-0-foundation` | First version of the app and the theme switch |
+| `design-options` | All of that plus the four designs. **Current branch** |
+
+- The GitHub repository `Yass-exe/naqlplus` is **public**, although private was the original wish. To change it:
+  `gh repo edit Yass-exe/naqlplus --visibility private --accept-visibility-change-consequences`
+
+## Run and check
+
+```bash
+# Start the virtual phone
+flutter emulators --launch Medium_Phone_API_37.0
+
+# Run a design
+cd ~/naqlplus/designs/"design 1 (Mono Cards)"
+flutter run
+
+# Check it
+flutter analyze
+flutter test
+```
+
+Last check on 2026-12-23: all 35 tests in the four designs passed. Every Home and Trip details screen was viewed on the virtual phone in light mode, and every Home screen in dark mode. Nothing has been tried on a real phone.
+
+## How the code is organised
+
+- `lib/core/theme/app_theme.dart`: colours and text sizes
+- `lib/data/repositories/`: what the screens can ask for. The backend will answer the same questions later
+- `lib/data/fake/`: demo data. Operators and prices are invented
+- `lib/features/`: one folder per part of the app
+- `lib/core/l10n/app_en.arb`: all text. Run `flutter gen-l10n` after changing it
+
+## Technical notes
+
+- Import `package:material_ui/material_ui.dart`, never `flutter/material.dart`, which is deprecated in this Flutter version (3.50.4).
+- Android can report a screen height of zero on the first frame. Never let a size or padding go negative. Each design has a test for this.
+- Every map must show "© OpenStreetMap contributors". The public map server is fine for a light demo; a real launch needs its own.
+- Every photo needs its visible credit (CC BY-SA 4.0). See `docs/credits.md`.
+- Test at 320 x 640 with 1.6x text. The tests already do.
+- PostgreSQL is not installed yet. It's only needed for the backend.
+
+## Before real users
+
+ANPDP authorization for personal data, hosting in Algeria, a security audit, backups, and the government body's own requirements. No government body is confirmed as involved yet.

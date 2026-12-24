@@ -5,10 +5,18 @@ import 'route_map.dart';
 
 /// The route seen through a rounded window.
 class WindowMap extends StatelessWidget {
-  const WindowMap({required this.trip, required this.height, super.key});
+  const WindowMap({
+    required this.trip,
+    required this.height,
+    this.progress,
+    super.key,
+  });
 
   final Trip trip;
   final double height;
+
+  /// See [RouteMap.progress].
+  final double? progress;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +38,7 @@ class WindowMap extends StatelessWidget {
             child: RouteMap(
               trip: trip,
               creditCentred: true,
+              progress: progress,
               padding: EdgeInsets.symmetric(
                 horizontal: height * 0.38,
                 vertical: 40,
