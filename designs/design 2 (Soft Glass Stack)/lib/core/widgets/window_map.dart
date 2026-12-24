@@ -1,18 +1,29 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/trip.dart';
+import '../formatting.dart';
 import 'route_map.dart';
 
 /// The route seen through a rounded window.
 class WindowMap extends StatelessWidget {
-  const WindowMap({
-    required this.trip,
+  WindowMap({
+    required Trip trip,
     required this.height,
     this.progress,
     super.key,
-  });
+  }) : trips = [trip],
+       label = null;
 
-  final Trip trip;
+  /// Every route of several trips in one window.
+  const WindowMap.travels({
+    required this.trips,
+    required String this.label,
+    required this.height,
+    super.key,
+  }) : progress = null;
+
+  final List<Trip> trips;
+  final String? label;
   final double height;
 
   /// See [RouteMap.progress].
@@ -36,7 +47,13 @@ class WindowMap extends StatelessWidget {
           height: height,
           child: IgnorePointer(
             child: RouteMap(
-              trip: trip,
+              trips: trips,
+              label:
+                  label ??
+                  context.l10n.routeMap(
+                    context.stopName(trips.first.from),
+                    context.stopName(trips.first.to),
+                  ),
               creditCentred: true,
               progress: progress,
               padding: EdgeInsets.symmetric(

@@ -14,12 +14,16 @@ A mobile app connecting passengers in Algeria with approved transport operators.
 
 **The Soft Glass design (design 2) now has the full passenger journey, on fake data.** Try it, then confirm it as the final design. Until then nothing is final.
 
-Built: log in, create account, welcome page, home with past trips, profile panel, search, results sorted by time or price, no-trips page, trip details with places and total, booking, free cancellation until 2 hours before, and a demo of the travel day.
-Not built: group trips (the button shows a message), operator and admin screens, Arabic and French.
+Built: log in, create account, welcome page, home with past trips, a side bar (profile, history, favorite buses, frequent destinations, language), English, French and Arabic with right-to-left layout, search, results sorted by time or price, no-trips page, trip details with places and total, booking, free cancellation until 2 hours before, and a demo of the travel day.
+Not built: group trips (the button shows a message), operator and admin screens.
+
+- The French and Arabic texts were written by Claude. Have a fluent speaker read them before the defense.
+- Texts live in `lib/core/l10n/app_en.arb`, `app_fr.arb` and `app_ar.arb`. A new text goes in all three.
+- A favorite bus is one route, operator and time. Its page shows the next departure.
 
 - Demo account: username `amina`, password `demo1234`, or the demo button.
 - Accounts and bookings are lost when the app closes. That is normal until the backend exists.
-- The work belongs on the branch `design-2-soft-glass`. A copy of the code is in `~/naqlplus-soft-glass-update/`; delete it once it is committed.
+- The work belongs on the branch `design-2-soft-glass`.
 
 Once chosen:
 1. Move that design into `naqlplus/`, the main app. Set its app ID back to `dz.naqlplus.app` and its name back to `NaqlPlus`.

@@ -79,3 +79,11 @@ Future<void> type(WidgetTester tester, String label, String value) async {
   await tester.enterText(field, value);
   await tester.pumpAndSettle();
 }
+
+/// Opens one page of the side bar from Home.
+Future<void> openMenu(WidgetTester tester, String page) async {
+  await tester.tap(find.byTooltip('Open menu'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(page));
+  await tester.pumpAndSettle();
+}

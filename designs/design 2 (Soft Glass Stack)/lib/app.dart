@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/l10n/app_localizations.dart';
+import 'core/l10n/locale.dart';
 import 'core/router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_mode.dart';
@@ -16,6 +17,7 @@ class NaqlPlusApp extends ConsumerWidget {
     theme: AppTheme.light,
     darkTheme: AppTheme.dark,
     themeMode: ref.watch(themeModeProvider),
+    locale: ref.watch(localeProvider),
     routerConfig: ref.watch(routerProvider),
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: const [

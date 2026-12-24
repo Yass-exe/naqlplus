@@ -9,7 +9,7 @@ class GlassPage extends StatelessWidget {
     required this.children,
     this.viewShare = 0.11,
     this.bottomBar,
-    this.onBack,
+    this.action,
     super.key,
   });
 
@@ -21,8 +21,8 @@ class GlassPage extends StatelessWidget {
   /// Stays in reach of the thumb while the page scrolls.
   final Widget? bottomBar;
 
-  /// Replaces the normal way back.
-  final VoidCallback? onBack;
+  /// A button opposite the back button.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -37,15 +37,19 @@ class GlassPage extends StatelessWidget {
             MediaQuery.paddingOf(context).bottom + 20,
           ),
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Glass(
-                child: IconButton(
-                  onPressed: onBack ?? () => Navigator.of(context).maybePop(),
-                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  icon: const BackButtonIcon(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Glass(
+                  child: IconButton(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    tooltip: MaterialLocalizations.of(context)
+                        .backButtonTooltip,
+                    icon: const BackButtonIcon(),
+                  ),
                 ),
-              ),
+                if (action case final action?) Glass(child: action),
+              ],
             ),
             SizedBox(height: MediaQuery.sizeOf(context).height * viewShare),
             ...children,

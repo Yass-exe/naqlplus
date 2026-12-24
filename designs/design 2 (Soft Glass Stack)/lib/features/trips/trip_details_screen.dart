@@ -15,6 +15,7 @@ import '../../core/widgets/window_map.dart';
 import '../../data/models/trip.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/booking_repository.dart';
+import '../favorites/favorites_screen.dart';
 
 class TripDetailsScreen extends ConsumerWidget {
   const TripDetailsScreen({required this.tripId, super.key});
@@ -97,6 +98,10 @@ class _TripDetailsState extends ConsumerState<_TripDetails> {
     Widget centred(String value, TextStyle? style) =>
         Text(value, style: style, textAlign: TextAlign.center);
     return GlassPage(
+      action: FavoriteButton(
+        lineId: trip.lineId,
+        onToggle: () => ref.read(favoritesProvider.notifier).toggle(trip),
+      ),
       bottomBar: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(26, 10, 10, 10),
         child: Row(
@@ -125,15 +130,15 @@ class _TripDetailsState extends ConsumerState<_TripDetails> {
             children: [
               WindowMap(trip: trip, height: 200),
               const SizedBox(height: 26),
-              centred(trip.from.name, text.headlineMedium),
+              centred(context.stopName(trip.from), text.headlineMedium),
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 6),
                 child: Icon(LucideIcons.arrowDown, size: 22),
               ),
-              centred(trip.to.name, text.headlineMedium),
+              centred(context.stopName(trip.to), text.headlineMedium),
               const SizedBox(height: 18),
               centred(
-                '${context.formatDay(trip.departure)}, '
+                '${context.formatDay(trip.departure)}${context.comma}'
                 '${context.formatTime(trip.departure)}'
                 ' – ${context.formatTime(trip.arrival)}',
                 text.titleMedium,
@@ -144,7 +149,7 @@ class _TripDetailsState extends ConsumerState<_TripDetails> {
               centred(trip.operatorName, text.titleMedium),
               centred(l10n.approvedOperator, text.bodyLarge),
               centred(
-                l10n.vehicleSeats(trip.vehicle, trip.capacity),
+                l10n.vehicleSeats(context.vehicleName(trip), trip.capacity),
                 text.bodyLarge,
               ),
             ],
@@ -197,7 +202,7 @@ class _TripDetailsState extends ConsumerState<_TripDetails> {
               centred(
                 canCancel
                     ? l10n.cancelRule(
-                        '${context.formatDay(trip.cancelUntil)}, '
+                        '${context.formatDay(trip.cancelUntil)}${context.comma}'
                         '${context.formatTime(trip.cancelUntil)}',
                       )
                     : l10n.freeCancelOver,

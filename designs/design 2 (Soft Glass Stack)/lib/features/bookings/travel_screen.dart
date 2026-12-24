@@ -56,16 +56,22 @@ class _TravelScreenState extends ConsumerState<TravelScreen> {
       0 => (
         l10n.stageBoarding,
         l10n.stageBoardingBody(
-          trip.vehicle.toLowerCase(),
-          trip.from.name,
+          context.vehicleName(trip).toLowerCase(),
+          context.stopName(trip.from),
           context.formatTime(trip.departure),
         ),
       ),
       1 => (
         l10n.stageOnWay,
-        l10n.stageOnWayBody(trip.to.name, context.formatTime(trip.arrival)),
+        l10n.stageOnWayBody(
+          context.stopName(trip.to),
+          context.formatTime(trip.arrival),
+        ),
       ),
-      _ => (l10n.stageArrived, l10n.stageArrivedBody(trip.to.name)),
+      _ => (
+        l10n.stageArrived,
+        l10n.stageArrivedBody(context.stopName(trip.to)),
+      ),
     };
     return GlassPage(
       children: [
@@ -115,7 +121,7 @@ class _TravelScreenState extends ConsumerState<TravelScreen> {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  '${l10n.placeCount(booking.places)}, '
+                  '${l10n.placeCount(booking.places)}${context.comma}'
                   '${l10n.payDriver(booking.total)}',
                   style: text.titleMedium,
                   textAlign: TextAlign.center,

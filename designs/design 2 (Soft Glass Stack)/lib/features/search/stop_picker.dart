@@ -46,7 +46,12 @@ class _StopPickerState extends ConsumerState<_StopPicker> {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final stops = (ref.watch(stopsProvider).value ?? const <Stop>[])
-        .where((stop) => _plain(stop.name).contains(_plain(_filter.trim())))
+        // Any language finds the stop, whichever one the app is in.
+        .where(
+          (stop) => stop.names.values.any(
+            (name) => _plain(name).contains(_plain(_filter.trim())),
+          ),
+        )
         .toList();
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -85,7 +90,7 @@ class _StopPickerState extends ConsumerState<_StopPicker> {
                 ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 28),
                   leading: const Icon(LucideIcons.mapPin, size: 20),
-                  title: Text(stop.name, style: text.titleMedium),
+                  title: Text(context.stopName(stop), style: text.titleMedium),
                   onTap: () => Navigator.of(context).pop(stop),
                 ),
               if (stops.isEmpty)

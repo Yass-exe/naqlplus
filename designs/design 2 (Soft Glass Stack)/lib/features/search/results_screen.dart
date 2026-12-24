@@ -45,7 +45,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
             child: Column(
               children: [
                 Text(
-                  Trip.routeNameOf(search.from, search.to),
+                  context.routeName(search.from, search.to),
                   style: text.headlineMedium,
                   textAlign: TextAlign.center,
                 ),
@@ -53,7 +53,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                 Text(
                   trips == null
                       ? context.formatDay(search.day)
-                      : '${context.formatDay(search.day)}, '
+                      : '${context.formatDay(search.day)}${context.comma}'
                             '${l10n.busCount(trips.length)}',
                   style: text.bodyLarge,
                   textAlign: TextAlign.center,
@@ -81,7 +81,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
           ),
         const SizedBox(height: 20),
         switch (results) {
-          AsyncValue(value: []) => _NoTrips(search),
+          AsyncValue(value: []) when search != null => _NoTrips(search),
           AsyncValue(value: final trips?) => TripStack(
             // A new order starts again with its first card open.
             key: ValueKey(_sort),
@@ -109,7 +109,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
 class _NoTrips extends StatelessWidget {
   const _NoTrips(this.search);
 
-  final TripSearch? search;
+  final TripSearch search;
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +127,10 @@ class _NoTrips extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            l10n.noTripsBody(search?.from.name ?? '', search?.to.name ?? ''),
+            l10n.noTripsBody(
+              context.stopName(search.from),
+              context.stopName(search.to),
+            ),
             style: text.bodyLarge,
             textAlign: TextAlign.center,
           ),
