@@ -2,10 +2,14 @@ import 'package:latlong2/latlong.dart';
 
 import 'stop.dart';
 
+/// The three ways to travel, from the cheapest seat to the dearest.
+enum TravelKind { communityBus, regularVan, comfortVan }
+
 /// One departure of one vehicle, published by an operator.
 class Trip {
   const Trip({
     required this.id,
+    required this.kind,
     required this.from,
     required this.to,
     required this.departure,
@@ -19,6 +23,7 @@ class Trip {
   });
 
   final String id;
+  final TravelKind kind;
   final Stop from;
   final Stop to;
   final DateTime departure;
@@ -46,6 +51,7 @@ class Trip {
 
   Trip withSeatsLeft(int seatsLeft) => Trip(
     id: id,
+    kind: kind,
     from: from,
     to: to,
     departure: departure,

@@ -264,16 +264,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherDay => 'Other day';
 
   @override
-  String get seeBuses => 'See buses';
+  String get travelHow => 'How do you want to travel?';
 
   @override
-  String busCount(int count) {
+  String get travelBus => 'Community bus';
+
+  @override
+  String get travelBusBody => 'The cheapest seat, with local operators';
+
+  @override
+  String get travelRegular => 'NaqlPlus regular van';
+
+  @override
+  String get travelRegularBody => '15 seats, fewer passengers';
+
+  @override
+  String get travelComfort => 'NaqlPlus comfort van';
+
+  @override
+  String get travelComfortBody => '15 seats, newer and roomier';
+
+  @override
+  String priceFrom(int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return 'from $amountString DA';
+  }
+
+  @override
+  String get seeDepartures => 'See departures';
+
+  @override
+  String departureCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count buses',
-      one: '1 bus',
-      zero: 'no buses',
+      other: '$count departures',
+      one: '1 departure',
+      zero: 'no departures',
     );
     return '$_temp0';
   }
@@ -289,7 +319,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String noTripsBody(String from, String to) {
-    return 'No bus goes from $from to $to on this day. Try another day or another stop.';
+    return 'Nothing leaves from $from to $to on this day. Try another day, stop or way to travel.';
   }
 
   @override
@@ -610,22 +640,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get kindShared => 'Shared';
-
-  @override
   String get kindComfort => 'Comfort van';
 
   @override
   String get kindRegular => 'Regular van';
 
   @override
-  String get kindSharedBody => '1 seat in a regular van, with others';
+  String get kindComfortBody => 'The whole van, newer, up to 15 people';
 
   @override
-  String get kindComfortBody => 'Newer van, up to 15 people';
-
-  @override
-  String get kindRegularBody => 'Up to 15 people';
+  String get kindRegularBody => 'The whole van, up to 15 people';
 
   @override
   String get payment => 'Payment';
@@ -1218,7 +1242,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a2 =>
-      'Buses are paid in cash on board. Rides can be paid in cash, from your wallet or with your card.';
+      'Bus and van seats are paid in cash on board. Rides can be paid in cash, from your wallet or with your card.';
 
   @override
   String get q3 => 'Who are the drivers?';

@@ -535,17 +535,65 @@ abstract class AppLocalizations {
   /// **'Other day'**
   String get otherDay;
 
-  /// No description provided for @seeBuses.
+  /// No description provided for @travelHow.
   ///
   /// In en, this message translates to:
-  /// **'See buses'**
-  String get seeBuses;
+  /// **'How do you want to travel?'**
+  String get travelHow;
 
-  /// No description provided for @busCount.
+  /// No description provided for @travelBus.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{no buses} =1{1 bus} other{{count} buses}}'**
-  String busCount(int count);
+  /// **'Community bus'**
+  String get travelBus;
+
+  /// No description provided for @travelBusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The cheapest seat, with local operators'**
+  String get travelBusBody;
+
+  /// No description provided for @travelRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'NaqlPlus regular van'**
+  String get travelRegular;
+
+  /// No description provided for @travelRegularBody.
+  ///
+  /// In en, this message translates to:
+  /// **'15 seats, fewer passengers'**
+  String get travelRegularBody;
+
+  /// No description provided for @travelComfort.
+  ///
+  /// In en, this message translates to:
+  /// **'NaqlPlus comfort van'**
+  String get travelComfort;
+
+  /// No description provided for @travelComfortBody.
+  ///
+  /// In en, this message translates to:
+  /// **'15 seats, newer and roomier'**
+  String get travelComfortBody;
+
+  /// No description provided for @priceFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {amount} DA'**
+  String priceFrom(int amount);
+
+  /// No description provided for @seeDepartures.
+  ///
+  /// In en, this message translates to:
+  /// **'See departures'**
+  String get seeDepartures;
+
+  /// No description provided for @departureCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no departures} =1{1 departure} other{{count} departures}}'**
+  String departureCount(int count);
 
   /// No description provided for @sortTime.
   ///
@@ -568,7 +616,7 @@ abstract class AppLocalizations {
   /// No description provided for @noTripsBody.
   ///
   /// In en, this message translates to:
-  /// **'No bus goes from {from} to {to} on this day. Try another day or another stop.'**
+  /// **'Nothing leaves from {from} to {to} on this day. Try another day, stop or way to travel.'**
   String noTripsBody(String from, String to);
 
   /// No description provided for @changeSearch.
@@ -1075,12 +1123,6 @@ abstract class AppLocalizations {
   /// **'{km} km, about {minutes} min'**
   String rideFacts(String km, int minutes);
 
-  /// No description provided for @kindShared.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared'**
-  String get kindShared;
-
   /// No description provided for @kindComfort.
   ///
   /// In en, this message translates to:
@@ -1093,22 +1135,16 @@ abstract class AppLocalizations {
   /// **'Regular van'**
   String get kindRegular;
 
-  /// No description provided for @kindSharedBody.
-  ///
-  /// In en, this message translates to:
-  /// **'1 seat in a regular van, with others'**
-  String get kindSharedBody;
-
   /// No description provided for @kindComfortBody.
   ///
   /// In en, this message translates to:
-  /// **'Newer van, up to 15 people'**
+  /// **'The whole van, newer, up to 15 people'**
   String get kindComfortBody;
 
   /// No description provided for @kindRegularBody.
   ///
   /// In en, this message translates to:
-  /// **'Up to 15 people'**
+  /// **'The whole van, up to 15 people'**
   String get kindRegularBody;
 
   /// No description provided for @payment.
@@ -2068,7 +2104,7 @@ abstract class AppLocalizations {
   /// No description provided for @a2.
   ///
   /// In en, this message translates to:
-  /// **'Buses are paid in cash on board. Rides can be paid in cash, from your wallet or with your card.'**
+  /// **'Bus and van seats are paid in cash on board. Rides can be paid in cash, from your wallet or with your card.'**
   String get a2;
 
   /// No description provided for @q3.

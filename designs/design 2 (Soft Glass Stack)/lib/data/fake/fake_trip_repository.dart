@@ -13,6 +13,7 @@ typedef _Route = ({
 });
 
 typedef _Departure = ({
+  TravelKind kind,
   int hour,
   int minute,
   int extraMinutes,
@@ -52,10 +53,11 @@ class FakeTripRepository implements TripRepository {
   }) async {
     await Future<void>.delayed(delay);
     return tripsOn(
-      day,
-      fromId,
-      toId,
-    ).where((trip) => trip.departure.isAfter(now())).toList();
+        day,
+        fromId,
+        toId,
+      ).where((trip) => trip.departure.isAfter(now())).toList()
+      ..sort((a, b) => a.departure.compareTo(b.departure));
   }
 
   @override
@@ -108,13 +110,14 @@ class FakeTripRepository implements TripRepository {
       );
       return Trip(
         id: id,
+        kind: slot.kind,
         from: from,
         to: to,
         departure: departure,
         arrival: departure.add(
           Duration(minutes: route.minutes + slot.extraMinutes),
         ),
-        price: route.price + slot.extraPrice,
+        price: _seatPrice(route.price, slot.kind) + slot.extraPrice,
         capacity: slot.capacity,
         seatsLeft: (slot.seatsLeft + shift * 5) % slot.capacity,
         operatorName: slot.operatorName,
@@ -124,8 +127,20 @@ class FakeTripRepository implements TripRepository {
     });
   }
 
+  /// A van seat costs a bit more than the bus, and comfort a bit more again.
+  static int _seatPrice(int busPrice, TravelKind kind) {
+    final rate = switch (kind) {
+      TravelKind.communityBus => 1.0,
+      TravelKind.regularVan => 1.3,
+      TravelKind.comfortVan => 1.6,
+    };
+    return (busPrice * rate / 10).round() * 10;
+  }
+
+  // The demo bookings and favorites count on this order.
   static const List<_Departure> _departures = [
     (
+      kind: TravelKind.communityBus,
       hour: 7,
       minute: 0,
       extraMinutes: 0,
@@ -136,6 +151,7 @@ class FakeTripRepository implements TripRepository {
       vehicle: 'Minibus',
     ),
     (
+      kind: TravelKind.communityBus,
       hour: 7,
       minute: 30,
       extraMinutes: 5,
@@ -146,6 +162,7 @@ class FakeTripRepository implements TripRepository {
       vehicle: 'Coach',
     ),
     (
+      kind: TravelKind.communityBus,
       hour: 8,
       minute: 0,
       extraMinutes: 5,
@@ -156,6 +173,7 @@ class FakeTripRepository implements TripRepository {
       vehicle: 'Minibus',
     ),
     (
+      kind: TravelKind.communityBus,
       hour: 12,
       minute: 30,
       extraMinutes: -5,
@@ -166,6 +184,7 @@ class FakeTripRepository implements TripRepository {
       vehicle: 'Minibus',
     ),
     (
+      kind: TravelKind.communityBus,
       hour: 17,
       minute: 15,
       extraMinutes: 20,
@@ -176,6 +195,7 @@ class FakeTripRepository implements TripRepository {
       vehicle: 'Coach',
     ),
     (
+      kind: TravelKind.communityBus,
       hour: 19,
       minute: 0,
       extraMinutes: 0,
@@ -184,6 +204,83 @@ class FakeTripRepository implements TripRepository {
       seatsLeft: 1,
       operatorName: 'Mitidja Lines',
       vehicle: 'Minibus',
+    ),
+    (
+      kind: TravelKind.regularVan,
+      hour: 9,
+      minute: 0,
+      extraMinutes: -10,
+      extraPrice: 0,
+      capacity: 15,
+      seatsLeft: 8,
+      operatorName: 'NaqlPlus',
+      vehicle: 'Van',
+    ),
+    (
+      kind: TravelKind.regularVan,
+      hour: 11,
+      minute: 0,
+      extraMinutes: -10,
+      extraPrice: 0,
+      capacity: 15,
+      seatsLeft: 4,
+      operatorName: 'NaqlPlus',
+      vehicle: 'Van',
+    ),
+    (
+      kind: TravelKind.regularVan,
+      hour: 14,
+      minute: 0,
+      extraMinutes: -10,
+      extraPrice: 0,
+      capacity: 15,
+      seatsLeft: 12,
+      operatorName: 'NaqlPlus',
+      vehicle: 'Van',
+    ),
+    (
+      kind: TravelKind.regularVan,
+      hour: 18,
+      minute: 0,
+      extraMinutes: -10,
+      extraPrice: 0,
+      capacity: 15,
+      seatsLeft: 6,
+      operatorName: 'NaqlPlus',
+      vehicle: 'Van',
+    ),
+    (
+      kind: TravelKind.comfortVan,
+      hour: 10,
+      minute: 0,
+      extraMinutes: -10,
+      extraPrice: 0,
+      capacity: 15,
+      seatsLeft: 7,
+      operatorName: 'NaqlPlus',
+      vehicle: 'Van',
+    ),
+    (
+      kind: TravelKind.comfortVan,
+      hour: 15,
+      minute: 0,
+      extraMinutes: -10,
+      extraPrice: 0,
+      capacity: 15,
+      seatsLeft: 3,
+      operatorName: 'NaqlPlus',
+      vehicle: 'Van',
+    ),
+    (
+      kind: TravelKind.comfortVan,
+      hour: 18,
+      minute: 30,
+      extraMinutes: -10,
+      extraPrice: 0,
+      capacity: 15,
+      seatsLeft: 10,
+      operatorName: 'NaqlPlus',
+      vehicle: 'Van',
     ),
   ];
 

@@ -147,7 +147,8 @@ class _TripDetailsState extends ConsumerState<_TripDetails> {
               SeatsBadge(trip.seatsLeft),
               const SizedBox(height: 30),
               centred(trip.operatorName, text.titleMedium),
-              centred(l10n.approvedOperator, text.bodyLarge),
+              if (trip.kind == TravelKind.communityBus)
+                centred(l10n.approvedOperator, text.bodyLarge),
               centred(
                 l10n.vehicleSeats(context.vehicleName(trip), trip.capacity),
                 text.bodyLarge,

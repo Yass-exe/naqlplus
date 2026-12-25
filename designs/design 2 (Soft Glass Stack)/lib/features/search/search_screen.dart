@@ -4,10 +4,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/formatting.dart';
+import '../../core/widgets/choice_row.dart';
 import '../../core/widgets/glass_page.dart';
 import '../../core/widgets/load_error.dart';
 import '../../core/widgets/pick_chip.dart';
 import '../../core/widgets/stop_field.dart';
+import '../../data/models/trip.dart';
 import '../../data/providers.dart';
 import 'stop_picker.dart';
 
@@ -42,6 +44,7 @@ class _SearchForm extends ConsumerWidget {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final notifier = ref.read(searchProvider.notifier);
+    final prices = ref.watch(lowestPricesProvider).value;
     final now = ref.watch(clockProvider)();
     final today = DateTime(now.year, now.month, now.day);
     final tomorrow = DateTime(now.year, now.month, now.day + 1);
@@ -114,11 +117,27 @@ class _SearchForm extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 26),
+        Text(l10n.travelHow, style: text.titleMedium),
+        const SizedBox(height: 10),
+        for (final kind in TravelKind.values)
+          if (travelWords(l10n, kind) case (final icon, final name, final body))
+            ChoiceRow(
+              icon: icon,
+              title: name,
+              body: body,
+              price: switch (prices?[kind]) {
+                final price? => l10n.priceFrom(price),
+                null => null,
+              },
+              isSelected: kind == search.kind,
+              onTap: () => notifier.change(kind: kind),
+            ),
+        const SizedBox(height: 26),
         SizedBox(
           width: double.infinity,
           child: FilledButton(
             onPressed: () => context.go('/search/results'),
-            child: Text(l10n.seeBuses),
+            child: Text(l10n.seeDepartures),
           ),
         ),
       ],
