@@ -72,7 +72,7 @@ void main() {
       PayWith payWith = PayWith.cash,
       String? promo,
       DateTime? leaveAt,
-      RideKind kind = RideKind.taxi,
+      RideKind kind = RideKind.regular,
     }) => RideRequest(
       from: from,
       to: to,

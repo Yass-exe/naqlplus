@@ -93,7 +93,7 @@ class _ApplicationState extends ConsumerState<_Application> {
               controller: _vehicle,
               validator: needed,
               textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: l10n.carModel),
+              decoration: InputDecoration(labelText: l10n.vanModel),
             ),
             const SizedBox(height: 14),
             TextFormField(

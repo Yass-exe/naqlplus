@@ -233,7 +233,7 @@ class _MenuIcon extends ConsumerWidget {
   }
 }
 
-/// A bus between cities, or a car right now.
+/// A bus between cities, or a van right now.
 class _SearchPanel extends ConsumerStatefulWidget {
   const _SearchPanel();
 

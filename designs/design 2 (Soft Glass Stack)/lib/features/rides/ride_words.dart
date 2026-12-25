@@ -12,9 +12,12 @@ import '../../data/repositories/wallet_repository.dart';
   RideKind kind,
 ) => switch (kind) {
   RideKind.shared => (LucideIcons.users, l10n.kindShared, l10n.kindSharedBody),
-  RideKind.taxi => (LucideIcons.carTaxiFront, l10n.kindTaxi, l10n.kindTaxiBody),
-  RideKind.comfort => (LucideIcons.car, l10n.kindComfort, l10n.kindComfortBody),
-  RideKind.van => (LucideIcons.van, l10n.kindVan, l10n.kindVanBody),
+  RideKind.regular => (LucideIcons.van, l10n.kindRegular, l10n.kindRegularBody),
+  RideKind.comfort => (
+    LucideIcons.sparkles,
+    l10n.kindComfort,
+    l10n.kindComfortBody,
+  ),
 };
 
 String payWords(AppLocalizations l10n, PayWith payWith) => switch (payWith) {

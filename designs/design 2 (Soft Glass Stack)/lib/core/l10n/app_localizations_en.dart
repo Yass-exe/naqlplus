@@ -613,25 +613,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kindShared => 'Shared';
 
   @override
-  String get kindTaxi => 'Taxi';
+  String get kindComfort => 'Comfort van';
 
   @override
-  String get kindComfort => 'Comfort';
+  String get kindRegular => 'Regular van';
 
   @override
-  String get kindVan => 'Van';
+  String get kindSharedBody => '1 seat in a regular van, with others';
 
   @override
-  String get kindSharedBody => '1 seat, with others on the way';
+  String get kindComfortBody => 'Newer van, up to 15 people';
 
   @override
-  String get kindTaxiBody => 'Up to 4 people';
-
-  @override
-  String get kindComfortBody => 'Newer cars, up to 4 people';
-
-  @override
-  String get kindVanBody => 'Up to 15 people';
+  String get kindRegularBody => 'Up to 15 people';
 
   @override
   String get payment => 'Payment';
@@ -749,7 +743,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rideDemoNote =>
-      'Demo: the car follows a planned route, not a real position.';
+      'Demo: the van follows a planned route, not a real position.';
 
   @override
   String get rideMap => 'Map of the ride';
@@ -1121,10 +1115,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get driveBody =>
-      'Tell us about your car. An administrator checks every driver.';
+      'Tell us about your van. An administrator checks every driver.';
 
   @override
-  String get carModel => 'Car model';
+  String get vanModel => 'Van model';
 
   @override
   String get plate => 'Plate number';
@@ -1238,7 +1232,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a4 =>
-      'Say it to your driver before leaving. It makes sure you are in the right car.';
+      'Say it to your driver before leaving. It makes sure you are in the right van.';
 
   @override
   String get reportTitle => 'Report a problem';

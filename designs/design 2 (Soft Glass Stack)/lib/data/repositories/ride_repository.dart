@@ -8,7 +8,7 @@ class RideInProgress implements Exception {
   const RideInProgress();
 }
 
-/// The car already left with the passenger.
+/// The van already left with the passenger.
 class RideStarted implements Exception {
   const RideStarted();
 }
@@ -32,7 +32,7 @@ abstract interface class RideRepository {
   /// Skips the wait of a planned ride. Only for the demo.
   Future<void> startNow(String id);
 
-  /// Throws [RideStarted] once the passenger is in the car.
+  /// Throws [RideStarted] once the passenger is in the van.
   Future<void> cancel(String id);
 
   Future<void> sendMessage(String id, String text);

@@ -1081,47 +1081,35 @@ abstract class AppLocalizations {
   /// **'Shared'**
   String get kindShared;
 
-  /// No description provided for @kindTaxi.
-  ///
-  /// In en, this message translates to:
-  /// **'Taxi'**
-  String get kindTaxi;
-
   /// No description provided for @kindComfort.
   ///
   /// In en, this message translates to:
-  /// **'Comfort'**
+  /// **'Comfort van'**
   String get kindComfort;
 
-  /// No description provided for @kindVan.
+  /// No description provided for @kindRegular.
   ///
   /// In en, this message translates to:
-  /// **'Van'**
-  String get kindVan;
+  /// **'Regular van'**
+  String get kindRegular;
 
   /// No description provided for @kindSharedBody.
   ///
   /// In en, this message translates to:
-  /// **'1 seat, with others on the way'**
+  /// **'1 seat in a regular van, with others'**
   String get kindSharedBody;
-
-  /// No description provided for @kindTaxiBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Up to 4 people'**
-  String get kindTaxiBody;
 
   /// No description provided for @kindComfortBody.
   ///
   /// In en, this message translates to:
-  /// **'Newer cars, up to 4 people'**
+  /// **'Newer van, up to 15 people'**
   String get kindComfortBody;
 
-  /// No description provided for @kindVanBody.
+  /// No description provided for @kindRegularBody.
   ///
   /// In en, this message translates to:
   /// **'Up to 15 people'**
-  String get kindVanBody;
+  String get kindRegularBody;
 
   /// No description provided for @payment.
   ///
@@ -1324,7 +1312,7 @@ abstract class AppLocalizations {
   /// No description provided for @rideDemoNote.
   ///
   /// In en, this message translates to:
-  /// **'Demo: the car follows a planned route, not a real position.'**
+  /// **'Demo: the van follows a planned route, not a real position.'**
   String get rideDemoNote;
 
   /// No description provided for @rideMap.
@@ -1894,14 +1882,14 @@ abstract class AppLocalizations {
   /// No description provided for @driveBody.
   ///
   /// In en, this message translates to:
-  /// **'Tell us about your car. An administrator checks every driver.'**
+  /// **'Tell us about your van. An administrator checks every driver.'**
   String get driveBody;
 
-  /// No description provided for @carModel.
+  /// No description provided for @vanModel.
   ///
   /// In en, this message translates to:
-  /// **'Car model'**
-  String get carModel;
+  /// **'Van model'**
+  String get vanModel;
 
   /// No description provided for @plate.
   ///
@@ -2104,7 +2092,7 @@ abstract class AppLocalizations {
   /// No description provided for @a4.
   ///
   /// In en, this message translates to:
-  /// **'Say it to your driver before leaving. It makes sure you are in the right car.'**
+  /// **'Say it to your driver before leaving. It makes sure you are in the right van.'**
   String get a4;
 
   /// No description provided for @reportTitle.

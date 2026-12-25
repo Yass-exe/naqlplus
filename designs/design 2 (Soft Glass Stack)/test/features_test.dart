@@ -16,7 +16,7 @@ Future<void> _wait(WidgetTester tester, [int steps = 1]) async {
   }
 }
 
-/// Settling would let the car drive to the end, so this only waits a moment.
+/// Settling would let the van drive to the end, so this only waits a moment.
 Future<void> _moment(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 600));
@@ -35,7 +35,7 @@ void main() {
     await openApp(tester, pace: _pace);
     await logInDemo(tester);
     await _openRide(tester);
-    await tapText(tester, 'Van');
+    await tapText(tester, 'Comfort van');
     await tapText(tester, 'Request');
     expect(find.text('Finding your driver'), findsOneWidget);
 
@@ -108,7 +108,7 @@ void main() {
     await openApp(tester);
     await logInDemo(tester);
     await _openRide(tester);
-    await tapText(tester, 'Van');
+    await tapText(tester, 'Comfort van');
     await tapText(tester, 'Wallet');
     await tapText(tester, 'Request');
     expect(find.textContaining("doesn't have enough"), findsOneWidget);
@@ -149,7 +149,10 @@ void main() {
     expect(find.textContaining('Near '), findsOneWidget);
     await tapText(tester, 'See prices');
     expect(find.text('Choose your ride'), findsNothing);
-    expect(find.text('Comfort'), findsOneWidget);
+    for (final kind in ['Shared', 'Regular van', 'Comfort van']) {
+      expect(find.text(kind), findsOneWidget);
+    }
+    expect(find.text('Taxi'), findsNothing);
   });
 
   testWidgets('a group trip: request, offers, accept, cancel', (tester) async {
@@ -177,7 +180,7 @@ void main() {
     await openMenu(tester, 'Drive');
     await tapText(tester, 'Send my request');
     expect(find.text('Fill this in to continue.'), findsNWidgets(2));
-    await type(tester, 'Car model', 'Renault Clio');
+    await type(tester, 'Van model', 'Renault Master');
     await type(tester, 'Plate number', '01234 120 35');
     await tapText(tester, 'Send my request');
     await _wait(tester, 2);

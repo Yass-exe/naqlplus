@@ -19,13 +19,13 @@ class WindowMap extends StatelessWidget {
        label = null,
        vehicle = LucideIcons.bus;
 
-  /// Any routes, such as every trip taken or the way of a car.
+  /// Any routes, such as every trip taken or the way of a van.
   const WindowMap.paths({
     required this.paths,
     required String this.label,
     required this.height,
     this.progress,
-    this.vehicle = LucideIcons.car,
+    this.vehicle = LucideIcons.van,
     super.key,
   }) : ends = null;
 

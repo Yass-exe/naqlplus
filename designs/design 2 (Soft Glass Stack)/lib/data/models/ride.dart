@@ -2,17 +2,17 @@ import 'package:latlong2/latlong.dart';
 
 import 'stop.dart';
 
+/// Every ride is in one of our vans. Shared is one seat in a regular van.
 enum RideKind {
   shared(seats: 1, rate: 0.65),
-  taxi(seats: 4, rate: 1),
-  comfort(seats: 4, rate: 1.35),
-  van(seats: 15, rate: 1.7);
+  regular(seats: 15, rate: 1.7),
+  comfort(seats: 15, rate: 2.3);
 
   const RideKind({required this.seats, required this.rate});
 
   final int seats;
 
-  /// Compared with the price of a taxi.
+  /// Multiplies the base price of the way.
   final double rate;
 }
 
@@ -125,12 +125,12 @@ class Ride {
   final RidePlan plan;
   final int discount;
 
-  /// Told to the driver, so nobody gets into the wrong car.
+  /// Told to the driver, so nobody gets into the wrong van.
   final String pin;
   final RideStatus status;
   final DateTime createdAt;
 
-  /// The current step, to move the car on the map.
+  /// The current step, to move the van on the map.
   final DateTime phaseStarted;
   final Duration phaseLength;
 

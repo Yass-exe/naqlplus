@@ -15,7 +15,7 @@ import '../../data/models/ride.dart';
 import '../../data/providers.dart';
 import '../rides/ride_words.dart';
 
-/// Every finished and canceled trip, by bus or by car, latest first. Rides
+/// Every finished and canceled trip, by bus or by van, latest first. Rides
 /// that are planned or happening now are on top of theirs.
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
