@@ -1,3 +1,3 @@
 # naqlplus
 
-- A full-stack Android app in development for a bachelor's degree.
+the bachelor degree app made with flutter , (no backend , data for now ) 
