@@ -78,7 +78,7 @@ class _NoticeRow extends StatelessWidget {
     final detail = notice.detail;
     final (icon, words) = switch (notice.kind) {
       NoticeKind.driverFound => (
-        LucideIcons.car,
+        LucideIcons.van,
         l10n.noticeDriverFound(detail),
       ),
       NoticeKind.driverArrived => (

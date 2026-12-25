@@ -55,7 +55,7 @@ class RideDraftNotifier extends Notifier<RideDraft> {
     via: null,
     to: null,
     leaveAt: null,
-    kind: RideKind.taxi,
+    kind: RideKind.regular,
     payWith: PayWith.cash,
     promo: null,
   );

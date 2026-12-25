@@ -45,26 +45,26 @@ class FakeRideRepository implements RideRepository {
     Driver(
       name: 'Karim',
       rating: 4.9,
-      vehicle: 'Renault Symbol',
+      vehicle: 'Renault Master',
       plate: '01234 118 35',
     ),
     Driver(
       name: 'Nadia',
       rating: 4.8,
-      vehicle: 'Hyundai Accent',
+      vehicle: 'Fiat Ducato',
       plate: '04567 120 16',
     ),
     Driver(
       name: 'Sofiane',
       rating: 4.7,
-      vehicle: 'Dacia Logan',
+      vehicle: 'Toyota HiAce',
       plate: '07890 116 16',
     ),
   ];
-  static const _vanDriver = Driver(
+  static const _comfortDriver = Driver(
     name: 'Mourad',
     rating: 4.8,
-    vehicle: 'Hyundai H1',
+    vehicle: 'Mercedes Sprinter',
     plate: '02468 119 35',
   );
 
@@ -222,8 +222,8 @@ class FakeRideRepository implements RideRepository {
 
   void _findDriver(String id) {
     final (_, ride) = _find(id);
-    final driver = ride.request.kind == RideKind.van
-        ? _vanDriver
+    final driver = ride.request.kind == RideKind.comfort
+        ? _comfortDriver
         : _drivers[int.parse(id.substring(1)) % _drivers.length];
     final pickup = ride.request.from.position;
     final near = CityMap.nearest(pickup).id;
@@ -306,7 +306,7 @@ class FakeRideRepository implements RideRepository {
     final request = RideRequest(
       from: CityMap.place('grande-poste'),
       to: CityMap.place('airport'),
-      kind: RideKind.taxi,
+      kind: RideKind.regular,
       payWith: PayWith.cash,
     );
     return Ride(

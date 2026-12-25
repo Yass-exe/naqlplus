@@ -568,7 +568,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get modeBus => 'حافلة';
 
   @override
-  String get modeRide => 'سيارة';
+  String get modeRide => 'عربة نقل';
 
   @override
   String get rideWhere => 'إلى أين؟';
@@ -633,25 +633,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kindShared => 'مشتركة';
 
   @override
-  String get kindTaxi => 'تاكسي';
+  String get kindComfort => 'عربة نقل مريحة';
 
   @override
-  String get kindComfort => 'مريحة';
+  String get kindRegular => 'عربة نقل عادية';
 
   @override
-  String get kindVan => 'عربة نقل';
+  String get kindSharedBody => 'مقعد واحد في عربة عادية مع ركاب آخرين';
 
   @override
-  String get kindSharedBody => 'مقعد واحد مع ركاب آخرين';
+  String get kindComfortBody => 'عربة أحدث، حتى 15 شخصًا';
 
   @override
-  String get kindTaxiBody => 'حتى 4 أشخاص';
-
-  @override
-  String get kindComfortBody => 'سيارات أحدث، حتى 4 أشخاص';
-
-  @override
-  String get kindVanBody => 'حتى 15 شخصًا';
+  String get kindRegularBody => 'حتى 15 شخصًا';
 
   @override
   String get payment => 'الدفع';
@@ -726,7 +720,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get rideHereBody => 'تحقّق من لوحة السيارة ثم قل رمزك.';
+  String get rideHereBody => 'تحقّق من لوحة العربة ثم قل رمزك.';
 
   @override
   String rideGoing(String place) {
@@ -768,7 +762,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rideDemoNote =>
-      'تجربة: تتبع السيارة مسارًا مخططًا لا موقعًا حقيقيًا.';
+      'تجربة: تتبع العربة مسارًا مخططًا لا موقعًا حقيقيًا.';
 
   @override
   String get rideMap => 'خريطة الرحلة';
@@ -899,10 +893,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get segmentBuses => 'الحافلات';
 
   @override
-  String get segmentRides => 'السيارات';
+  String get segmentRides => 'العربات';
 
   @override
-  String get ridesEmpty => 'ستظهر رحلاتك بالسيارة هنا.';
+  String get ridesEmpty => 'ستظهر رحلاتك بالعربة هنا.';
 
   @override
   String get statusScheduled => 'محجوزة';
@@ -1148,10 +1142,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get driveTitle => 'قُد مع NaqlPlus';
 
   @override
-  String get driveBody => 'أخبرنا عن سيارتك. يتحقق مسؤول من كل سائق.';
+  String get driveBody => 'أخبرنا عن عربتك. يتحقق مسؤول من كل سائق.';
 
   @override
-  String get carModel => 'طراز السيارة';
+  String get vanModel => 'طراز العربة';
 
   @override
   String get plate => 'رقم اللوحة';
@@ -1244,14 +1238,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get a1 =>
-      'افتح الحجز أو الرحلة والمس إلغاء. مجاني حتى ساعتين قبل الحافلة، وحتى انطلاق السيارة، و48 ساعة قبل الرحلة الجماعية.';
+      'افتح الحجز أو الرحلة والمس إلغاء. مجاني حتى ساعتين قبل الحافلة، وحتى انطلاق العربة، و48 ساعة قبل الرحلة الجماعية.';
 
   @override
   String get q2 => 'كيف أدفع؟';
 
   @override
   String get a2 =>
-      'تُدفع الحافلات نقدًا على متنها. وتُدفع السيارات نقدًا أو من المحفظة أو بالبطاقة.';
+      'تُدفع الحافلات نقدًا على متنها. وتُدفع العربات نقدًا أو من المحفظة أو بالبطاقة.';
 
   @override
   String get q3 => 'من هم السائقون؟';
@@ -1263,7 +1257,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get q4 => 'ما فائدة الرمز؟';
 
   @override
-  String get a4 => 'قله للسائق قبل الانطلاق. يضمن أنك في السيارة الصحيحة.';
+  String get a4 => 'قله للسائق قبل الانطلاق. يضمن أنك في العربة الصحيحة.';
 
   @override
   String get reportTitle => 'الإبلاغ عن مشكلة';

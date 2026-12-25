@@ -77,7 +77,7 @@ class FakeDriverRepository implements DriverRepository {
           to: destination,
           path: path,
           km: km,
-          price: plan.priceOf(RideKind.taxi),
+          price: plan.priceOf(RideKind.regular),
           pin: pin,
         ),
       ),

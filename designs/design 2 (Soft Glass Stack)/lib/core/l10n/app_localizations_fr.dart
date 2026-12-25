@@ -619,25 +619,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get kindShared => 'Partagé';
 
   @override
-  String get kindTaxi => 'Taxi';
+  String get kindComfort => 'Van confort';
 
   @override
-  String get kindComfort => 'Confort';
+  String get kindRegular => 'Van standard';
 
   @override
-  String get kindVan => 'Van';
+  String get kindSharedBody =>
+      '1 place dans un van standard, avec d\'autres passagers';
 
   @override
-  String get kindSharedBody => '1 place, avec d\'autres passagers';
+  String get kindComfortBody => 'Van récent, jusqu\'à 15 personnes';
 
   @override
-  String get kindTaxiBody => 'Jusqu\'à 4 personnes';
-
-  @override
-  String get kindComfortBody => 'Voitures récentes, jusqu\'à 4';
-
-  @override
-  String get kindVanBody => 'Jusqu\'à 15 personnes';
+  String get kindRegularBody => 'Jusqu\'à 15 personnes';
 
   @override
   String get payment => 'Paiement';
@@ -757,7 +752,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rideDemoNote =>
-      'Démo : la voiture suit un trajet prévu, pas une position réelle.';
+      'Démo : le van suit un trajet prévu, pas une position réelle.';
 
   @override
   String get rideMap => 'Carte de la course';
@@ -1128,10 +1123,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get driveBody =>
-      'Parlez-nous de votre voiture. Un administrateur vérifie chaque chauffeur.';
+      'Parlez-nous de votre van. Un administrateur vérifie chaque chauffeur.';
 
   @override
-  String get carModel => 'Modèle de voiture';
+  String get vanModel => 'Modèle du van';
 
   @override
   String get plate => 'Numéro de plaque';
@@ -1245,7 +1240,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get a4 =>
-      'Donnez-le au chauffeur avant de partir. Il garantit que vous êtes dans la bonne voiture.';
+      'Donnez-le au chauffeur avant de partir. Il garantit que vous êtes dans le bon van.';
 
   @override
   String get reportTitle => 'Signaler un problème';

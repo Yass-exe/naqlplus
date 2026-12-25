@@ -214,7 +214,7 @@ class _LiveMap extends ConsumerWidget {
     if (status != RideStatus.onTheWay && status != RideStatus.riding) {
       return map(null);
     }
-    // Coming back to the page finds the car where it should be by now.
+    // Coming back to the page finds the van where it should be by now.
     final length = ride.phaseLength;
     final spent = ref.read(clockProvider)().difference(ride.phaseStarted);
     final start = length == Duration.zero

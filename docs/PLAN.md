@@ -4,8 +4,8 @@ Date: 2026-12-24. Branch: `design-2-soft-glass`. Everything runs on fake data be
 
 | # | Functionality | What the user can do |
 |---|---|---|
-| 1 | Ride now | Choose pickup, one extra stop and destination by name or on a map; compare Shared, Taxi, Comfort and Van prices; request |
-| 2 | Live ride | Searching, driver on the way, arrived, riding, arrived at destination; driver, plate, PIN, bus/car moving on the map |
+| 1 | Ride now | Choose pickup, one extra stop and destination by name or on a map; compare Shared, Regular van and Comfort van prices; request |
+| 2 | Live ride | Searching, driver on the way, arrived, riding, arrived at destination; driver, plate, PIN, bus/van moving on the map |
 | 3 | Reserve | Plan a ride up to 7 days ahead, cancel it |
 | 4 | Chat, share, safety | Message the driver, copy the trip details, emergency numbers |
 | 5 | Rate, tip, receipt | After each ride |
