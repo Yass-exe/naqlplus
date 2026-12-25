@@ -637,7 +637,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get kindComfortBody => 'Voitures récentes, jusqu\'à 4';
 
   @override
-  String get kindVanBody => 'Jusqu\'à 7 personnes';
+  String get kindVanBody => 'Jusqu\'à 15 personnes';
 
   @override
   String get payment => 'Paiement';

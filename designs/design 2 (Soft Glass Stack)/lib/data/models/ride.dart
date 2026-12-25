@@ -6,7 +6,7 @@ enum RideKind {
   shared(seats: 1, rate: 0.65),
   taxi(seats: 4, rate: 1),
   comfort(seats: 4, rate: 1.35),
-  van(seats: 7, rate: 1.7);
+  van(seats: 15, rate: 1.7);
 
   const RideKind({required this.seats, required this.rate});
 

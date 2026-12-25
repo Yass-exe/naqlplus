@@ -639,7 +639,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kindComfort => 'مريحة';
 
   @override
-  String get kindVan => 'فان';
+  String get kindVan => 'عربة نقل';
 
   @override
   String get kindSharedBody => 'مقعد واحد مع ركاب آخرين';
@@ -651,7 +651,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kindComfortBody => 'سيارات أحدث، حتى 4 أشخاص';
 
   @override
-  String get kindVanBody => 'حتى 7 أشخاص';
+  String get kindVanBody => 'حتى 15 شخصًا';
 
   @override
   String get payment => 'الدفع';
