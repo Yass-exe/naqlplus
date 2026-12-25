@@ -1120,7 +1120,7 @@ abstract class AppLocalizations {
   /// No description provided for @kindVanBody.
   ///
   /// In en, this message translates to:
-  /// **'Up to 7 people'**
+  /// **'Up to 15 people'**
   String get kindVanBody;
 
   /// No description provided for @payment.
