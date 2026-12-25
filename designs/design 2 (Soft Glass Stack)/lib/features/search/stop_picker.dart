@@ -4,28 +4,44 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/formatting.dart';
 import '../../core/widgets/glass.dart';
+import '../../data/models/saved_place.dart';
 import '../../data/models/stop.dart';
 import '../../data/providers.dart';
+import '../places/place_label.dart';
+import 'map_picker.dart';
 
-/// Opens a glass sheet with every stop. Null when closed without choosing.
+/// Opens a glass sheet with the bus stops. Null when closed without choosing.
 Future<Stop?> pickStop(BuildContext context, {required String title}) =>
-    showModalBottomSheet<Stop>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      // Always leaves some of the page visible, to tap and close.
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.85,
-      ),
-      builder: (context) => _StopPicker(title: title),
-    );
+    _open(context, title: title, isRide: false);
+
+/// Opens the same sheet for rides: saved places first, any point of the map,
+/// then the known places.
+Future<Stop?> pickPlace(BuildContext context, {required String title}) =>
+    _open(context, title: title, isRide: true);
+
+Future<Stop?> _open(
+  BuildContext context, {
+  required String title,
+  required bool isRide,
+}) => showModalBottomSheet<Stop>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: Colors.transparent,
+  elevation: 0,
+  // Always leaves some of the page visible, to tap and close.
+  constraints: BoxConstraints(
+    maxWidth: 560,
+    maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+  ),
+  builder: (context) => _StopPicker(title: title, isRide: isRide),
+);
 
 class _StopPicker extends ConsumerStatefulWidget {
-  const _StopPicker({required this.title});
+  const _StopPicker({required this.title, required this.isRide});
 
   final String title;
+  final bool isRide;
 
   @override
   ConsumerState<_StopPicker> createState() => _StopPickerState();
@@ -45,14 +61,16 @@ class _StopPickerState extends ConsumerState<_StopPicker> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    final stops = (ref.watch(stopsProvider).value ?? const <Stop>[])
-        // Any language finds the stop, whichever one the app is in.
-        .where(
-          (stop) => stop.names.values.any(
-            (name) => _plain(name).contains(_plain(_filter.trim())),
-          ),
-        )
-        .toList();
+    final stops =
+        (ref.watch(widget.isRide ? ridePlacesProvider : stopsProvider).value ??
+                const <Stop>[])
+            // Any language finds the stop, whichever one the app is in.
+            .where(
+              (stop) => stop.names.values.any(
+                (name) => _plain(name).contains(_plain(_filter.trim())),
+              ),
+            )
+            .toList();
     return Padding(
       padding: EdgeInsets.fromLTRB(
         12,
@@ -86,6 +104,36 @@ class _StopPickerState extends ConsumerState<_StopPicker> {
                   ),
                 ),
               ),
+              if (widget.isRide && _filter.isEmpty) ...[
+                for (final place
+                    in ref.watch(savedPlacesProvider).value ??
+                        const <SavedPlace>[])
+                  ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+                    leading: Icon(placeIcon(place.label), size: 20),
+                    title: Text(
+                      placeName(context, place),
+                      style: text.titleMedium,
+                    ),
+                    subtitle: place.label == PlaceLabel.other
+                        ? null
+                        : Text(context.stopName(place.stop)),
+                    onTap: () => Navigator.of(context).pop(place.stop),
+                  ),
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+                  leading: const Icon(LucideIcons.map, size: 20),
+                  title: Text(l10n.onMap, style: text.titleMedium),
+                  onTap: () async {
+                    final navigator = Navigator.of(context);
+                    final pin = await navigator.push<Stop>(
+                      MaterialPageRoute(builder: (_) => const MapPicker()),
+                    );
+                    if (pin != null) navigator.pop(pin);
+                  },
+                ),
+                const Divider(indent: 28, endIndent: 28),
+              ],
               for (final stop in stops)
                 ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 28),

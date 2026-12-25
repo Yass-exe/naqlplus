@@ -129,9 +129,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get notReadyYet => 'هذا الجزء غير جاهز بعد.';
-
-  @override
   String get loadFailed => 'تعذّر تحميل الرحلات.';
 
   @override
@@ -566,4 +563,754 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get coach => 'حافلة كبيرة';
+
+  @override
+  String get modeBus => 'حافلة';
+
+  @override
+  String get modeRide => 'سيارة';
+
+  @override
+  String get rideWhere => 'إلى أين؟';
+
+  @override
+  String get ridePrepare => 'جهّز رحلتك';
+
+  @override
+  String get pickup => 'نقطة الانطلاق';
+
+  @override
+  String get destination => 'الوجهة';
+
+  @override
+  String get chooseDestination => 'اختر مكانًا';
+
+  @override
+  String get addStop => 'أضف توقفًا';
+
+  @override
+  String get extraStop => 'توقف في الطريق';
+
+  @override
+  String get removeStop => 'إزالة التوقف';
+
+  @override
+  String get onMap => 'اختر على الخريطة';
+
+  @override
+  String get moveMap => 'حرّك الخريطة تحت الدبوس.';
+
+  @override
+  String get useThisPlace => 'استخدم هذا المكان';
+
+  @override
+  String get leaveNow => 'الآن';
+
+  @override
+  String get leaveLater => 'لاحقًا';
+
+  @override
+  String get seePrices => 'عرض الأسعار';
+
+  @override
+  String get samePlace => 'اختر مكانين مختلفين.';
+
+  @override
+  String get tooSoon => 'اختر وقتًا لاحقًا.';
+
+  @override
+  String get zoomIn => 'تكبير';
+
+  @override
+  String get zoomOut => 'تصغير';
+
+  @override
+  String rideFacts(String km, int minutes) {
+    return '$km كم، حوالي $minutes د';
+  }
+
+  @override
+  String get kindShared => 'مشتركة';
+
+  @override
+  String get kindTaxi => 'تاكسي';
+
+  @override
+  String get kindComfort => 'مريحة';
+
+  @override
+  String get kindVan => 'فان';
+
+  @override
+  String get kindSharedBody => 'مقعد واحد مع ركاب آخرين';
+
+  @override
+  String get kindTaxiBody => 'حتى 4 أشخاص';
+
+  @override
+  String get kindComfortBody => 'سيارات أحدث، حتى 4 أشخاص';
+
+  @override
+  String get kindVanBody => 'حتى 7 أشخاص';
+
+  @override
+  String get payment => 'الدفع';
+
+  @override
+  String get payCash => 'نقدًا';
+
+  @override
+  String get payWallet => 'المحفظة';
+
+  @override
+  String get payCard => 'الذهبية';
+
+  @override
+  String get promo => 'رمز التخفيض';
+
+  @override
+  String get apply => 'تطبيق';
+
+  @override
+  String promoOn(String code, int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$code: تخفيض $amountString دج';
+  }
+
+  @override
+  String get promoRemove => 'إزالة الرمز';
+
+  @override
+  String get promoUnknown => 'هذا الرمز غير موجود.';
+
+  @override
+  String get promoUsed => 'سبق أن استخدمت هذا الرمز.';
+
+  @override
+  String get requestRide => 'اطلب';
+
+  @override
+  String get reserveRide => 'احجز';
+
+  @override
+  String get noBalance => 'رصيد محفظتك غير كافٍ. اشحنها أو ادفع بطريقة أخرى.';
+
+  @override
+  String get noCard => 'أضف بطاقة إلى محفظتك أولًا.';
+
+  @override
+  String get rideBusy => 'لديك رحلة جارية بالفعل.';
+
+  @override
+  String get rideSearching => 'جارٍ البحث عن سائق';
+
+  @override
+  String get rideSearchingBody => 'نتواصل مع السائقين المعتمدين القريبين.';
+
+  @override
+  String rideOnWay(String name) {
+    return '$name في الطريق إليك';
+  }
+
+  @override
+  String rideOnWayBody(String place) {
+    return 'نقطة اللقاء: $place.';
+  }
+
+  @override
+  String rideHere(String name) {
+    return '$name في انتظارك';
+  }
+
+  @override
+  String get rideHereBody => 'تحقّق من لوحة السيارة ثم قل رمزك.';
+
+  @override
+  String rideGoing(String place) {
+    return 'في الطريق إلى $place';
+  }
+
+  @override
+  String get rideGoingBody => 'رحلة سعيدة.';
+
+  @override
+  String get rideDoneTitle => 'وصلت';
+
+  @override
+  String get ridePlanned => 'تم حجز الرحلة';
+
+  @override
+  String get ridePlannedBody => 'سنبحث عن سائق في الموعد.';
+
+  @override
+  String get demoStartNow => 'تجربة: ابدأ الآن';
+
+  @override
+  String get rideCode => 'رمزك';
+
+  @override
+  String get cancelRide => 'إلغاء الرحلة';
+
+  @override
+  String get cancelRideQuestion => 'هل تريد إلغاء هذه الرحلة؟';
+
+  @override
+  String get cancelRideBody => 'الإلغاء مجاني قبل انطلاق الرحلة.';
+
+  @override
+  String get rideStarted => 'انطلقت الرحلة بالفعل.';
+
+  @override
+  String get rideNotFound => 'لم نعثر على هذه الرحلة.';
+
+  @override
+  String get rideDemoNote =>
+      'تجربة: تتبع السيارة مسارًا مخططًا لا موقعًا حقيقيًا.';
+
+  @override
+  String get rideMap => 'خريطة الرحلة';
+
+  @override
+  String get message => 'رسالة';
+
+  @override
+  String get share => 'مشاركة';
+
+  @override
+  String get safety => 'الأمان';
+
+  @override
+  String chatWith(String name) {
+    return 'راسل $name';
+  }
+
+  @override
+  String get chatHint => 'اكتب رسالة';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get chatEmpty => 'أخبر السائق بمكانك.';
+
+  @override
+  String get quickComing => 'أنا قادم الآن';
+
+  @override
+  String get quickWhere => 'أين أنت؟';
+
+  @override
+  String get quickWait => 'انتظرني من فضلك';
+
+  @override
+  String get replyOk => 'حسنًا.';
+
+  @override
+  String get replyTwo => 'سأصل خلال دقيقتين.';
+
+  @override
+  String get replyHere => 'أنا هنا والأضواء مشتعلة.';
+
+  @override
+  String shareText(
+    String from,
+    String to,
+    String driver,
+    String car,
+    String plate,
+  ) {
+    return 'أنا في رحلة مع NaqlPlus من $from إلى $to. السائق: $driver، $car، لوحة $plate.';
+  }
+
+  @override
+  String get shareCopied => 'تم نسخ تفاصيل الرحلة. أرسلها إلى شخص تثق به.';
+
+  @override
+  String get safetyBody => 'إن كنت في خطر، اتصل فورًا.';
+
+  @override
+  String get police => 'الشرطة';
+
+  @override
+  String get gendarmerie => 'الدرك الوطني';
+
+  @override
+  String get civilProtection => 'الحماية المدنية';
+
+  @override
+  String dialFailed(String number) {
+    return 'اتصل بالرقم $number من هاتفك.';
+  }
+
+  @override
+  String get safetyTips =>
+      'تحقّق من اللوحة قبل الركوب، واجلس في الخلف، وشارك رحلتك.';
+
+  @override
+  String rateTitle(String name) {
+    return 'كيف كانت رحلتك مع $name؟';
+  }
+
+  @override
+  String starsLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نجمة',
+      many: '$count نجمة',
+      few: '$count نجوم',
+      two: 'نجمتان',
+      one: 'نجمة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tip => 'إكرامية';
+
+  @override
+  String get noTip => 'بدون';
+
+  @override
+  String get sendRating => 'إرسال';
+
+  @override
+  String get thanks => 'شكرًا على تقييمك.';
+
+  @override
+  String get receipt => 'الوصل';
+
+  @override
+  String get fare => 'سعر الرحلة';
+
+  @override
+  String get discount => 'التخفيض';
+
+  @override
+  String get rideAgain => 'كرّر الرحلة';
+
+  @override
+  String get yourRating => 'تقييمك';
+
+  @override
+  String get segmentBuses => 'الحافلات';
+
+  @override
+  String get segmentRides => 'السيارات';
+
+  @override
+  String get ridesEmpty => 'ستظهر رحلاتك بالسيارة هنا.';
+
+  @override
+  String get statusScheduled => 'محجوزة';
+
+  @override
+  String get statusLive => 'جارية';
+
+  @override
+  String get wallet => 'المحفظة';
+
+  @override
+  String get balance => 'الرصيد';
+
+  @override
+  String get topUp => 'شحن الرصيد';
+
+  @override
+  String topUpDone(int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return 'تمت إضافة $amountString دج.';
+  }
+
+  @override
+  String get demoCard => 'بطاقة الذهبية التجريبية';
+
+  @override
+  String get addDemoCard => 'أضف بطاقة تجريبية';
+
+  @override
+  String get demoMoney => 'أموال تجريبية. لا بطاقة ولا دفع حقيقي.';
+
+  @override
+  String get movements => 'العمليات';
+
+  @override
+  String get movementsEmpty => 'لا شيء بعد.';
+
+  @override
+  String get moveTopUp => 'شحن';
+
+  @override
+  String moveRide(String place) {
+    return 'رحلة إلى $place';
+  }
+
+  @override
+  String moveTip(String place) {
+    return 'إكرامية رحلة $place';
+  }
+
+  @override
+  String get promoCodes => 'رموز تخفيض للتجربة';
+
+  @override
+  String get promoCodesBody =>
+      'MARHABA تخفيض 20٪، وNAQL50 تخفيض 50 دج. كل رمز مرة واحدة.';
+
+  @override
+  String get savedPlaces => 'الأماكن المحفوظة';
+
+  @override
+  String get savedPlacesBody => 'قريبة منك عند التخطيط لرحلة.';
+
+  @override
+  String get placeHome => 'المنزل';
+
+  @override
+  String get placeWork => 'العمل';
+
+  @override
+  String get placeOther => 'آخر';
+
+  @override
+  String get notSet => 'غير محدد بعد';
+
+  @override
+  String get addPlace => 'أضف مكانًا';
+
+  @override
+  String removePlace(String place) {
+    return 'إزالة $place';
+  }
+
+  @override
+  String get notices => 'الإشعارات';
+
+  @override
+  String get noticesEmpty => 'لا جديد. ستظهر هنا الحجوزات والرحلات والعروض.';
+
+  @override
+  String unread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إشعارًا جديدًا',
+      many: '$count إشعارًا جديدًا',
+      few: '$count إشعارات جديدة',
+      two: 'إشعاران جديدان',
+      one: 'إشعار جديد',
+      zero: 'لا جديد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String noticeDriverFound(String name) {
+    return '$name قادم إليك';
+  }
+
+  @override
+  String noticeArrived(String name) {
+    return '$name في انتظارك';
+  }
+
+  @override
+  String noticeRideDone(String place) {
+    return 'وصلت إلى $place. قيّم رحلتك.';
+  }
+
+  @override
+  String noticeRideCanceled(String place) {
+    return 'أُلغيت الرحلة إلى $place';
+  }
+
+  @override
+  String noticeBooked(String place, String code) {
+    return 'تم حجز الحافلة إلى $place، الرمز $code';
+  }
+
+  @override
+  String noticeBusCanceled(String place) {
+    return 'أُلغيت الحافلة إلى $place';
+  }
+
+  @override
+  String noticeOffer(String name, String place) {
+    return '$name أرسل سعرًا لرحلة $place';
+  }
+
+  @override
+  String noticeAccepted(String place, String name) {
+    return 'تأكدت الرحلة الجماعية إلى $place مع $name';
+  }
+
+  @override
+  String get noticeApproved => 'يمكنك الآن القيادة مع NaqlPlus';
+
+  @override
+  String noticeHelp(String code) {
+    return 'استلمنا بلاغك $code';
+  }
+
+  @override
+  String get groups => 'الرحلات الجماعية';
+
+  @override
+  String get groupNew => 'رحلة جماعية جديدة';
+
+  @override
+  String get groupSend => 'اطلب الأسعار';
+
+  @override
+  String get people => 'الأشخاص';
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شخصًا',
+      many: '$count شخصًا',
+      few: '$count أشخاص',
+      two: 'شخصان',
+      one: 'شخص واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fewerPeople => 'عدد أقل';
+
+  @override
+  String get morePeople => 'عدد أكبر';
+
+  @override
+  String get pickTime => 'الساعة';
+
+  @override
+  String get pickDate => 'اليوم';
+
+  @override
+  String get groupsEmpty => 'لا توجد طلبات بعد.';
+
+  @override
+  String offersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عرضًا',
+      many: '$count عرضًا',
+      few: '$count عروض',
+      two: 'عرضان',
+      one: 'عرض واحد',
+      zero: 'في انتظار العروض',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offersWaiting => 'يُعدّ الناقلون أسعارهم.';
+
+  @override
+  String get forGroup => 'للمجموعة كلها';
+
+  @override
+  String perPerson(int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString دج للشخص';
+  }
+
+  @override
+  String get acceptOffer => 'قبول';
+
+  @override
+  String get offerAccepted => 'العرض المقبول';
+
+  @override
+  String get cancelRequest => 'إلغاء هذه الرحلة';
+
+  @override
+  String get groupTooLate => 'لا يمكن الإلغاء قبل أقل من 48 ساعة من الرحلة.';
+
+  @override
+  String get drive => 'القيادة';
+
+  @override
+  String get driveTitle => 'قُد مع NaqlPlus';
+
+  @override
+  String get driveBody => 'أخبرنا عن سيارتك. يتحقق مسؤول من كل سائق.';
+
+  @override
+  String get carModel => 'طراز السيارة';
+
+  @override
+  String get plate => 'رقم اللوحة';
+
+  @override
+  String get applyDrive => 'إرسال الطلب';
+
+  @override
+  String get drivePending => 'جارٍ التحقق من طلبك';
+
+  @override
+  String get drivePendingBody => 'يستغرق هذا ثوانيَ في النسخة التجريبية.';
+
+  @override
+  String get offline => 'أنت غير متصل';
+
+  @override
+  String get online => 'أنت متصل';
+
+  @override
+  String get offlineBody => 'اتصل لتستقبل الرحلات.';
+
+  @override
+  String get onlineBody => 'في انتظار راكب قريب.';
+
+  @override
+  String get goOnline => 'اتصل الآن';
+
+  @override
+  String get goOffline => 'اقطع الاتصال';
+
+  @override
+  String get earnedToday => 'أرباح اليوم';
+
+  @override
+  String get youEarn => 'تربح';
+
+  @override
+  String get newRide => 'طلب رحلة جديد';
+
+  @override
+  String get accept => 'قبول';
+
+  @override
+  String get decline => 'رفض';
+
+  @override
+  String jobPickup(String name) {
+    return 'توجّه إلى $name';
+  }
+
+  @override
+  String get jobArrived => 'وصلت إلى الراكب';
+
+  @override
+  String jobPin(String name) {
+    return 'اطلب الرمز من $name';
+  }
+
+  @override
+  String jobPinDemo(String pin) {
+    return 'تجربة: يقول الراكب $pin.';
+  }
+
+  @override
+  String get wrongPin => 'الرمز غير مطابق.';
+
+  @override
+  String get jobStart => 'ابدأ الرحلة';
+
+  @override
+  String jobRiding(String place) {
+    return 'قُد إلى $place';
+  }
+
+  @override
+  String get jobFinish => 'إنهاء الرحلة';
+
+  @override
+  String get driveOff => 'للسائقين المعتمدين';
+
+  @override
+  String get help => 'المساعدة';
+
+  @override
+  String get helpBody => 'الإجابات أولًا، وشخص يساعدك عند الحاجة.';
+
+  @override
+  String get q1 => 'كيف ألغي؟';
+
+  @override
+  String get a1 =>
+      'افتح الحجز أو الرحلة والمس إلغاء. مجاني حتى ساعتين قبل الحافلة، وحتى انطلاق السيارة، و48 ساعة قبل الرحلة الجماعية.';
+
+  @override
+  String get q2 => 'كيف أدفع؟';
+
+  @override
+  String get a2 =>
+      'تُدفع الحافلات نقدًا على متنها. وتُدفع السيارات نقدًا أو من المحفظة أو بالبطاقة.';
+
+  @override
+  String get q3 => 'من هم السائقون؟';
+
+  @override
+  String get a3 => 'يتحقق مسؤول من كل سائق وناقل قبل أول رحلة.';
+
+  @override
+  String get q4 => 'ما فائدة الرمز؟';
+
+  @override
+  String get a4 => 'قله للسائق قبل الانطلاق. يضمن أنك في السيارة الصحيحة.';
+
+  @override
+  String get reportTitle => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get reportField => 'ماذا حدث؟';
+
+  @override
+  String get reportShort => 'اكتب 10 أحرف على الأقل.';
+
+  @override
+  String reportSent(String code) {
+    return 'تم إرسال البلاغ $code.';
+  }
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get saved => 'تم الحفظ.';
+
+  @override
+  String moveRefund(String place) {
+    return 'استرجاع، رحلة إلى $place';
+  }
+
+  @override
+  String get groupDetail => 'عروض الناقلين';
+
+  @override
+  String get helpShort => 'أسئلة ومشاكل';
+
+  @override
+  String placesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مكان',
+      many: '$count مكانًا',
+      few: '$count أماكن',
+      two: 'مكانان',
+      one: 'مكان واحد',
+      zero: 'لا شيء بعد',
+    );
+    return '$_temp0';
+  }
 }

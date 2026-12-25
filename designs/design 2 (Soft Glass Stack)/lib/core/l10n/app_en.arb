@@ -108,7 +108,6 @@
       }
     }
   },
-  "notReadyYet": "This part is not built yet.",
   "loadFailed": "We couldn't load the trips.",
   "tripNotFound": "This trip is no longer available.",
   "tryAgain": "Try again",
@@ -359,5 +358,483 @@
     }
   },
   "minibus": "Minibus",
-  "coach": "Coach"
+  "coach": "Coach",
+  "modeBus": "Bus trip",
+  "modeRide": "Ride now",
+  "rideWhere": "Where to?",
+  "ridePrepare": "Plan a ride",
+  "pickup": "Pickup",
+  "destination": "Destination",
+  "chooseDestination": "Choose a place",
+  "addStop": "Add a stop",
+  "extraStop": "Stop on the way",
+  "removeStop": "Remove the stop",
+  "onMap": "Choose on the map",
+  "moveMap": "Move the map under the pin.",
+  "useThisPlace": "Use this place",
+  "leaveNow": "Now",
+  "leaveLater": "Later",
+  "seePrices": "See prices",
+  "samePlace": "Choose two different places.",
+  "tooSoon": "Choose a time in the future.",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "rideFacts": "{km} km, about {minutes} min",
+  "@rideFacts": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "kindShared": "Shared",
+  "kindTaxi": "Taxi",
+  "kindComfort": "Comfort",
+  "kindVan": "Van",
+  "kindSharedBody": "1 seat, with others on the way",
+  "kindTaxiBody": "Up to 4 people",
+  "kindComfortBody": "Newer cars, up to 4 people",
+  "kindVanBody": "Up to 7 people",
+  "payment": "Payment",
+  "payCash": "Cash",
+  "payWallet": "Wallet",
+  "payCard": "Edahabia",
+  "promo": "Promo code",
+  "apply": "Apply",
+  "promoOn": "{code}: {amount} DA off",
+  "@promoOn": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "promoRemove": "Remove the code",
+  "promoUnknown": "This code doesn't exist.",
+  "promoUsed": "You already used this code.",
+  "requestRide": "Request",
+  "reserveRide": "Reserve",
+  "noBalance": "Your wallet doesn't have enough. Top it up or pay another way.",
+  "noCard": "Add a card in your wallet first.",
+  "rideBusy": "You already have a ride going on.",
+  "rideSearching": "Finding your driver",
+  "rideSearchingBody": "We're asking approved drivers nearby.",
+  "rideOnWay": "{name} is on the way",
+  "@rideOnWay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rideOnWayBody": "Meet at {place}.",
+  "@rideOnWayBody": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "rideHere": "{name} is here",
+  "@rideHere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rideHereBody": "Check the plate, then say your code.",
+  "rideGoing": "On your way to {place}",
+  "@rideGoing": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "rideGoingBody": "Enjoy the ride.",
+  "rideDoneTitle": "You've arrived",
+  "ridePlanned": "Ride reserved",
+  "ridePlannedBody": "We look for a driver when it's time.",
+  "demoStartNow": "Demo: start it now",
+  "rideCode": "Your code",
+  "cancelRide": "Cancel ride",
+  "cancelRideQuestion": "Cancel this ride?",
+  "cancelRideBody": "It's free until the ride starts.",
+  "rideStarted": "The ride has already started.",
+  "rideNotFound": "We couldn't find this ride.",
+  "rideDemoNote": "Demo: the car follows a planned route, not a real position.",
+  "rideMap": "Map of the ride",
+  "message": "Message",
+  "share": "Share",
+  "safety": "Safety",
+  "chatWith": "Message {name}",
+  "@chatWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatHint": "Write a message",
+  "send": "Send",
+  "chatEmpty": "Tell your driver where you are.",
+  "quickComing": "I'm coming",
+  "quickWhere": "Where are you?",
+  "quickWait": "Please wait for me",
+  "replyOk": "Alright.",
+  "replyTwo": "I'm there in two minutes.",
+  "replyHere": "I'm here, with the lights on.",
+  "shareText": "I'm riding with NaqlPlus from {from} to {to}. Driver: {driver}, {car}, plate {plate}.",
+  "@shareText": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "driver": {
+        "type": "String"
+      },
+      "car": {
+        "type": "String"
+      },
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "shareCopied": "Trip details copied. Paste them to someone you trust.",
+  "safetyBody": "If you are in danger, call now.",
+  "police": "Police",
+  "gendarmerie": "Gendarmerie",
+  "civilProtection": "Civil protection",
+  "dialFailed": "Dial {number} on your phone.",
+  "@dialFailed": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyTips": "Check the plate before you get in, sit in the back, and share your trip.",
+  "rateTitle": "How was {name}?",
+  "@rateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "starsLabel": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@starsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tip": "Tip",
+  "noTip": "No tip",
+  "sendRating": "Send",
+  "thanks": "Thank you for your rating.",
+  "receipt": "Receipt",
+  "fare": "Fare",
+  "discount": "Discount",
+  "rideAgain": "Ride again",
+  "yourRating": "Your rating",
+  "segmentBuses": "Buses",
+  "segmentRides": "Rides",
+  "ridesEmpty": "Your rides will appear here.",
+  "statusScheduled": "Reserved",
+  "statusLive": "Now",
+  "wallet": "Wallet",
+  "balance": "Balance",
+  "topUp": "Top up",
+  "topUpDone": "{amount} DA added.",
+  "@topUpDone": {
+    "placeholders": {
+      "amount": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "demoCard": "Demo Edahabia card",
+  "addDemoCard": "Add a demo card",
+  "demoMoney": "Demo money. No real card or payment is used.",
+  "movements": "Movements",
+  "movementsEmpty": "Nothing yet.",
+  "moveTopUp": "Top-up",
+  "moveRide": "Ride to {place}",
+  "@moveRide": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "moveTip": "Tip for the ride to {place}",
+  "@moveTip": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "promoCodes": "Promo codes to try",
+  "promoCodesBody": "MARHABA takes 20% off, NAQL50 takes 50 DA off. Each works once.",
+  "savedPlaces": "Saved places",
+  "savedPlacesBody": "One tap away when you plan a ride.",
+  "placeHome": "Home",
+  "placeWork": "Work",
+  "placeOther": "Other",
+  "notSet": "Not set yet",
+  "addPlace": "Add a place",
+  "removePlace": "Remove {place}",
+  "@removePlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "notices": "Notifications",
+  "noticesEmpty": "Nothing new. Bookings, rides and offers will show here.",
+  "unread": "{count, plural, =0{All read} =1{1 new} other{{count} new}}",
+  "@unread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noticeDriverFound": "{name} is driving to you",
+  "@noticeDriverFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeArrived": "{name} is waiting for you",
+  "@noticeArrived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeRideDone": "You arrived at {place}. Rate your ride.",
+  "@noticeRideDone": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeRideCanceled": "Ride to {place} canceled",
+  "@noticeRideCanceled": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeBooked": "Bus to {place} booked, code {code}",
+  "@noticeBooked": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeBusCanceled": "Bus to {place} canceled",
+  "@noticeBusCanceled": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeOffer": "{name} sent a price for {place}",
+  "@noticeOffer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeAccepted": "Group trip to {place} confirmed with {name}",
+  "@noticeAccepted": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeApproved": "You can now drive with NaqlPlus",
+  "noticeHelp": "We received your report {code}",
+  "@noticeHelp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "groups": "Group trips",
+  "groupNew": "New group trip",
+  "groupSend": "Ask for prices",
+  "people": "People",
+  "peopleCount": "{count, plural, =1{1 person} other{{count} people}}",
+  "@peopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fewerPeople": "Fewer people",
+  "morePeople": "More people",
+  "pickTime": "Time",
+  "pickDate": "Day",
+  "groupsEmpty": "No request yet.",
+  "offersCount": "{count, plural, =0{Waiting for offers} =1{1 offer} other{{count} offers}}",
+  "@offersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offersWaiting": "Operators are preparing their prices.",
+  "forGroup": "for the whole group",
+  "perPerson": "{amount} DA per person",
+  "@perPerson": {
+    "placeholders": {
+      "amount": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "acceptOffer": "Accept",
+  "offerAccepted": "Accepted offer",
+  "cancelRequest": "Cancel this trip",
+  "groupTooLate": "Group trips can't be canceled less than 48 hours before.",
+  "drive": "Drive",
+  "driveTitle": "Drive with NaqlPlus",
+  "driveBody": "Tell us about your car. An administrator checks every driver.",
+  "carModel": "Car model",
+  "plate": "Plate number",
+  "applyDrive": "Send my request",
+  "drivePending": "Checking your request",
+  "drivePendingBody": "In the demo this takes a few seconds.",
+  "offline": "You're offline",
+  "online": "You're online",
+  "offlineBody": "Go online to receive rides.",
+  "onlineBody": "Waiting for a passenger nearby.",
+  "goOnline": "Go online",
+  "goOffline": "Go offline",
+  "earnedToday": "Earned today",
+  "youEarn": "You earn",
+  "newRide": "New ride request",
+  "accept": "Accept",
+  "decline": "Decline",
+  "jobPickup": "Pick up {name}",
+  "@jobPickup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jobArrived": "I've arrived",
+  "jobPin": "Ask {name} for the code",
+  "@jobPin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jobPinDemo": "Demo: the passenger says {pin}.",
+  "@jobPinDemo": {
+    "placeholders": {
+      "pin": {
+        "type": "String"
+      }
+    }
+  },
+  "wrongPin": "That code doesn't match.",
+  "jobStart": "Start the ride",
+  "jobRiding": "Drive to {place}",
+  "@jobRiding": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "jobFinish": "Finish the ride",
+  "driveOff": "Approved drivers only",
+  "help": "Help",
+  "helpBody": "Answers first, a person if you need one.",
+  "q1": "How do I cancel?",
+  "a1": "Open your booking or ride and tap Cancel. A bus is free to cancel until 2 hours before, a ride until it starts, a group trip until 48 hours before.",
+  "q2": "How do I pay?",
+  "a2": "Buses are paid in cash on board. Rides can be paid in cash, from your wallet or with your card.",
+  "q3": "Who are the drivers?",
+  "a3": "Every driver and operator is checked by an administrator before their first trip.",
+  "q4": "What is the code for?",
+  "a4": "Say it to your driver before leaving. It makes sure you are in the right car.",
+  "reportTitle": "Report a problem",
+  "reportField": "What happened?",
+  "reportShort": "Write at least 10 characters.",
+  "reportSent": "Report {code} sent.",
+  "@reportSent": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "editProfile": "Edit profile",
+  "save": "Save",
+  "saved": "Saved.",
+  "moveRefund": "Refund, ride to {place}",
+  "@moveRefund": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "groupDetail": "Offers from operators",
+  "helpShort": "Questions and problems",
+  "placesCount": "{count, plural, =0{None yet} =1{1 place} other{{count} places}}",
+  "@placesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

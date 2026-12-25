@@ -48,7 +48,10 @@ class WelcomeScreen extends ConsumerWidget {
         child: SafeArea(
           child: Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.symmetric(
+                horizontal: pageInset(context, width: 460),
+                vertical: 20,
+              ),
               child: MediaQuery.disableAnimationsOf(context)
                   ? panel
                   : panel.animate().slideY(

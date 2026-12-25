@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:naqlplus/app.dart';
 import 'package:naqlplus/core/theme/theme_mode.dart';
+import 'package:naqlplus/data/fake/demo_pace.dart';
 import 'package:naqlplus/data/providers.dart';
 import 'package:naqlplus/data/repositories/trip_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,6 +16,7 @@ Future<void> openApp(
   Brightness brightness = Brightness.light,
   TripRepository? trips,
   DateTime Function()? clock,
+  DemoPace pace = const DemoPace(),
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -30,6 +32,7 @@ Future<void> openApp(
         sharedPreferencesProvider.overrideWithValue(preferences),
         mapTilesEnabledProvider.overrideWithValue(false),
         fakeDelayProvider.overrideWithValue(Duration.zero),
+        demoPaceProvider.overrideWithValue(pace),
         if (clock != null) clockProvider.overrideWithValue(clock),
         if (trips != null) tripRepositoryProvider.overrideWithValue(trips),
       ],
@@ -83,6 +86,8 @@ Future<void> type(WidgetTester tester, String label, String value) async {
 /// Opens one page of the side bar from Home.
 Future<void> openMenu(WidgetTester tester, String page) async {
   await tester.tap(find.byTooltip('Open menu'));
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(find.text(page));
   await tester.pumpAndSettle();
   await tester.tap(find.text(page));
   await tester.pumpAndSettle();

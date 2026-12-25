@@ -1,5 +1,8 @@
+import 'package:latlong2/latlong.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/models/stop.dart';
 import '../../data/models/trip.dart';
 import '../formatting.dart';
 import 'route_map.dart';
@@ -11,19 +14,25 @@ class WindowMap extends StatelessWidget {
     required this.height,
     this.progress,
     super.key,
-  }) : trips = [trip],
-       label = null;
+  }) : paths = [trip.path],
+       ends = (trip.from, trip.to),
+       label = null,
+       vehicle = LucideIcons.bus;
 
-  /// Every route of several trips in one window.
-  const WindowMap.travels({
-    required this.trips,
+  /// Any routes, such as every trip taken or the way of a car.
+  const WindowMap.paths({
+    required this.paths,
     required String this.label,
     required this.height,
+    this.progress,
+    this.vehicle = LucideIcons.car,
     super.key,
-  }) : progress = null;
+  }) : ends = null;
 
-  final List<Trip> trips;
+  final List<List<LatLng>> paths;
+  final (Stop, Stop)? ends;
   final String? label;
+  final IconData vehicle;
   final double height;
 
   /// See [RouteMap.progress].
@@ -47,13 +56,15 @@ class WindowMap extends StatelessWidget {
           height: height,
           child: IgnorePointer(
             child: RouteMap(
-              trips: trips,
-              label:
-                  label ??
-                  context.l10n.routeMap(
-                    context.stopName(trips.first.from),
-                    context.stopName(trips.first.to),
-                  ),
+              paths: paths,
+              vehicle: vehicle,
+              label: switch (ends) {
+                (final from, final to) => context.l10n.routeMap(
+                  context.stopName(from),
+                  context.stopName(to),
+                ),
+                null => label!,
+              },
               creditCentred: true,
               progress: progress,
               padding: EdgeInsets.symmetric(

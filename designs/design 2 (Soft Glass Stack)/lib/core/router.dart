@@ -12,7 +12,19 @@ import '../features/destinations/destinations_screen.dart';
 import '../features/favorites/favorites_screen.dart';
 import '../features/history/history_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/driving/drive_screen.dart';
+import '../features/groups/group_screen.dart';
+import '../features/groups/groups_screen.dart';
+import '../features/groups/new_group_screen.dart';
+import '../features/help/help_screen.dart';
+import '../features/notices/notices_screen.dart';
+import '../features/places/places_screen.dart';
+import '../features/profile/edit_profile_screen.dart';
 import '../features/profile/profile_page.dart';
+import '../features/rides/prices_screen.dart';
+import '../features/rides/ride_plan_screen.dart';
+import '../features/rides/ride_screen.dart';
+import '../features/wallet/wallet_screen.dart';
 import '../features/search/results_screen.dart';
 import '../features/search/search_screen.dart';
 import '../features/trips/trip_details_screen.dart';
@@ -49,7 +61,44 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          GoRoute(path: 'profile', builder: (_, _) => const ProfilePage()),
+          GoRoute(
+            path: 'profile',
+            builder: (_, _) => const ProfilePage(),
+            routes: [
+              GoRoute(
+                path: 'edit',
+                builder: (_, _) => const EditProfileScreen(),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'ride',
+            builder: (_, _) => const RidePlanScreen(),
+            routes: [
+              GoRoute(path: 'prices', builder: (_, _) => const PricesScreen()),
+            ],
+          ),
+          GoRoute(
+            path: 'rides/:id',
+            builder: (_, state) => RideScreen(id: state.pathParameters['id']!),
+          ),
+          GoRoute(path: 'wallet', builder: (_, _) => const WalletScreen()),
+          GoRoute(path: 'places', builder: (_, _) => const PlacesScreen()),
+          GoRoute(path: 'notices', builder: (_, _) => const NoticesScreen()),
+          GoRoute(
+            path: 'groups',
+            builder: (_, _) => const GroupsScreen(),
+            routes: [
+              GoRoute(path: 'new', builder: (_, _) => const NewGroupScreen()),
+              GoRoute(
+                path: ':id',
+                builder: (_, state) =>
+                    GroupScreen(id: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(path: 'drive', builder: (_, _) => const DriveScreen()),
+          GoRoute(path: 'help', builder: (_, _) => const HelpScreen()),
           GoRoute(path: 'history', builder: (_, _) => const HistoryScreen()),
           GoRoute(
             path: 'favorites',

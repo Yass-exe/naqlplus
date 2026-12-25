@@ -20,7 +20,12 @@ class AuthFrame extends StatelessWidget {
       child: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) => SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+            padding: EdgeInsets.fromLTRB(
+              pageInset(context, width: 460),
+              20,
+              pageInset(context, width: 460),
+              12,
+            ),
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 // Android can report a height of zero on the first frame.
@@ -139,3 +144,8 @@ String cleanPhone(String value) => value
 
 bool isAlgerianMobile(String value) =>
     RegExp(r'^0[567]\d{8}$').hasMatch(cleanPhone(value));
+
+bool isName(String value) => switch (value.trim().length) {
+  >= 2 && <= 24 => true,
+  _ => false,
+};

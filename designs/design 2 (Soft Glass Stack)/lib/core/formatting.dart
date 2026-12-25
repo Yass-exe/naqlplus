@@ -46,6 +46,4 @@ extension AppFormatting on BuildContext {
   void showMessage(String message) => ScaffoldMessenger.of(this)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message)));
-
-  void showNotReady() => showMessage(l10n.notReadyYet);
 }

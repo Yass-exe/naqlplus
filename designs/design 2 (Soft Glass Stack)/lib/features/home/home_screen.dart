@@ -5,17 +5,25 @@ import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../core/formatting.dart';
+import '../../core/widgets/forward_icon.dart';
 import '../../core/widgets/glass.dart';
 import '../../core/widgets/glass_page.dart';
 import '../../core/widgets/load_error.dart';
 import '../../core/widgets/name_text.dart';
 import '../../core/widgets/photo_background.dart';
+import '../../core/widgets/pick_chip.dart';
+import '../../core/widgets/stop_field.dart';
 import '../../core/widgets/theme_switch_button.dart';
 import '../../core/widgets/trip_stack.dart';
 import '../../data/models/booking.dart';
+import '../../data/models/ride.dart';
+import '../../data/models/stop.dart';
 import '../../data/providers.dart';
 import '../history/history_screen.dart';
 import '../menu/side_bar.dart';
+import '../places/place_label.dart';
+import '../rides/ride_words.dart';
+import '../search/stop_picker.dart';
 
 /// A seat by the window: the view stays clear on top, and glass rises from
 /// the bottom of the screen, close to the thumb. The passenger's icon floats
@@ -41,6 +49,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    // A browser window has room for two columns.
+    final isWide = size.width >= 960;
+    final side = pageInset(context, width: isWide ? 1080 : 560);
     // Android's Back button closes the side bar instead of leaving the app.
     return PopScope(
       canPop: !_isMenuOpen,
@@ -64,9 +75,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   onNotification: _onScroll,
                   child: ListView(
                     padding: EdgeInsets.fromLTRB(
-                      20,
+                      side,
                       8,
-                      20,
+                      side,
                       32 + MediaQuery.paddingOf(context).bottom,
                     ),
                     children: [
@@ -76,18 +87,25 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       // The view.
                       SizedBox(height: size.height * 0.24),
-                      const _SearchPanel(),
-                      const SizedBox(height: 28),
-                      const _Wallet(),
-                      const SizedBox(height: 28),
-                      const _HistoryPanel(),
-                      const SizedBox(height: 28),
-                      const _GroupPanel(),
+                      if (isWide)
+                        const Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: _MainColumn()),
+                            SizedBox(width: 28),
+                            Expanded(child: _MoreColumn()),
+                          ],
+                        )
+                      else ...const [
+                        _MainColumn(),
+                        SizedBox(height: 28),
+                        _MoreColumn(),
+                      ],
                     ],
                   ),
                 ),
                 PositionedDirectional(
-                  start: 20,
+                  start: side,
                   top: 8,
                   child: _MenuIcon(isLifted: _isScrolled),
                 ),
@@ -100,14 +118,81 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+class _MainColumn extends StatelessWidget {
+  const _MainColumn();
+
+  @override
+  Widget build(BuildContext context) => const Column(
+    children: [
+      _LiveRideBanner(),
+      _SearchPanel(),
+      SizedBox(height: 28),
+      _TripCards(),
+    ],
+  );
+}
+
+class _MoreColumn extends StatelessWidget {
+  const _MoreColumn();
+
+  @override
+  Widget build(BuildContext context) => const Column(
+    children: [_HistoryPanel(), SizedBox(height: 28), _GroupPanel()],
+  );
+}
+
+/// The way back to a ride that is happening now.
+class _LiveRideBanner extends ConsumerWidget {
+  const _LiveRideBanner();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ride = ref.watch(liveRideProvider);
+    if (ride == null) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final name = ride.driver?.name ?? '';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Glass(
+        radius: 30,
+        child: InkWell(
+          onTap: () => context.go('/rides/${ride.id}'),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+            child: Row(
+              children: [
+                Icon(kindWords(l10n, ride.request.kind).$1),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(switch (ride.status) {
+                    RideStatus.onTheWay => l10n.rideOnWay(name),
+                    RideStatus.arrived => l10n.rideHere(name),
+                    RideStatus.riding => l10n.rideGoing(
+                      context.stopName(ride.request.to),
+                    ),
+                    _ => l10n.rideSearching,
+                  }, style: text.titleMedium),
+                ),
+                const ForwardIcon(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Stays in place while the page scrolls, and rises a little above it.
-class _MenuIcon extends StatelessWidget {
+class _MenuIcon extends ConsumerWidget {
   const _MenuIcon({required this.isLifted});
 
   final bool isLifted;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread = ref.watch(unreadProvider);
     final colors = Theme.of(context).colorScheme;
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
@@ -135,7 +220,12 @@ class _MenuIcon extends StatelessWidget {
           child: IconButton(
             onPressed: () => Scaffold.of(context).openDrawer(),
             tooltip: context.l10n.openMenu,
-            icon: const Icon(LucideIcons.user),
+            icon: Badge(
+              // Else screen readers say only the number, not "Open menu".
+              label: ExcludeSemantics(child: Text('$unread')),
+              isLabelVisible: unread > 0,
+              child: const Icon(LucideIcons.user),
+            ),
           ),
         ),
       ),
@@ -143,69 +233,152 @@ class _MenuIcon extends StatelessWidget {
   }
 }
 
-class _SearchPanel extends ConsumerWidget {
+/// A bus between cities, or a car right now.
+class _SearchPanel extends ConsumerStatefulWidget {
   const _SearchPanel();
+
+  @override
+  ConsumerState<_SearchPanel> createState() => _SearchPanelState();
+}
+
+class _SearchPanelState extends ConsumerState<_SearchPanel> {
+  var _isRide = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final hour = ref.watch(clockProvider)().hour;
+    return GlassPanel(
+      child: Column(
+        children: [
+          NameText(switch (hour) {
+            < 12 => l10n.goodMorning,
+            < 18 => l10n.goodAfternoon,
+            _ => l10n.goodEvening,
+          }, name: ref.watch(sessionProvider)?.name ?? ''),
+          const SizedBox(height: 14),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            children: [
+              PickChip(
+                label: l10n.modeBus,
+                isSelected: !_isRide,
+                onTap: () => setState(() => _isRide = false),
+              ),
+              PickChip(
+                label: l10n.modeRide,
+                isSelected: _isRide,
+                onTap: () => setState(() => _isRide = true),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (_isRide) const _RideSearch() else const _BusSearch(),
+        ],
+      ),
+    );
+  }
+}
+
+class _RideSearch extends ConsumerWidget {
+  const _RideSearch();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final places = ref.watch(savedPlacesProvider).value ?? const [];
+
+    void goTo(Stop to) {
+      ref.read(rideDraftProvider.notifier)
+        ..clear()
+        ..route(to: to);
+      context.go('/ride');
+    }
+
+    return Column(
+      children: [
+        StopField(
+          label: l10n.destination,
+          value: l10n.rideWhere,
+          icon: LucideIcons.mapPin,
+          onTap: () async {
+            final to = await pickPlace(context, title: l10n.rideWhere);
+            if (to != null && context.mounted) goTo(to);
+          },
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          children: [
+            for (final place in places)
+              ActionChip(
+                avatar: Icon(placeIcon(place.label), size: 16),
+                label: Text(placeName(context, place)),
+                onPressed: () => goTo(place.stop),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _BusSearch extends ConsumerWidget {
+  const _BusSearch();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final search = ref.watch(searchProvider).value;
-    final hour = ref.watch(clockProvider)().hour;
     void open() => context.go('/search');
-    return Glass(
-      radius: 36,
-      child: InkWell(
-        onTap: open,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
-          child: Column(
+    return InkWell(
+      onTap: open,
+      borderRadius: BorderRadius.circular(24),
+      child: Column(
+        children: [
+          Text(
+            l10n.whereTo,
+            style: text.bodyLarge,
+            textAlign: TextAlign.center,
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 6,
             children: [
-              NameText(switch (hour) {
-                < 12 => l10n.goodMorning,
-                < 18 => l10n.goodAfternoon,
-                _ => l10n.goodEvening,
-              }, name: ref.watch(sessionProvider)?.name ?? ''),
-              const SizedBox(height: 10),
               Text(
-                l10n.whereTo,
-                style: text.bodyLarge,
-                textAlign: TextAlign.center,
+                search == null ? '…' : context.stopName(search.from),
+                style: text.titleMedium,
               ),
-              Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 6,
-                children: [
-                  Text(
-                    search == null ? '…' : context.stopName(search.from),
-                    style: text.titleMedium,
-                  ),
-                  IconButton(
-                    onPressed: search == null
-                        ? null
-                        : ref.read(searchProvider.notifier).swap,
-                    tooltip: l10n.swapStops,
-                    icon: const Icon(LucideIcons.arrowLeftRight, size: 20),
-                  ),
-                  Text(
-                    search == null ? '…' : context.stopName(search.to),
-                    style: text.titleMedium,
-                  ),
-                ],
+              IconButton(
+                onPressed: search == null
+                    ? null
+                    : ref.read(searchProvider.notifier).swap,
+                tooltip: l10n.swapStops,
+                icon: const Icon(LucideIcons.arrowLeftRight, size: 20),
               ),
-              const SizedBox(height: 14),
-              FilledButton(onPressed: open, child: Text(l10n.findTrip)),
+              Text(
+                search == null ? '…' : context.stopName(search.to),
+                style: text.titleMedium,
+              ),
             ],
           ),
-        ),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(onPressed: open, child: Text(l10n.findTrip)),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _Wallet extends ConsumerWidget {
-  const _Wallet();
+class _TripCards extends ConsumerWidget {
+  const _TripCards();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
@@ -299,7 +472,7 @@ class _GroupPanel extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           FilledButton(
-            onPressed: context.showNotReady,
+            onPressed: () => context.go('/groups/new'),
             child: Text(l10n.groupAction),
           ),
           const SizedBox(height: 24),

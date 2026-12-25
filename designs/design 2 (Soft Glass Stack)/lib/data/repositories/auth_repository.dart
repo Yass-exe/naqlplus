@@ -17,4 +17,8 @@ abstract interface class AuthRepository {
     required Passenger passenger,
     required String password,
   });
+
+  /// Changes the name or phone of the account with this username. Throws
+  /// [AuthException] when the phone belongs to someone else.
+  Future<Passenger> update(Passenger passenger);
 }

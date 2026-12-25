@@ -1,17 +1,12 @@
 # Design options
 
-Four versions of the same app, to compare. Each folder is a complete Flutter project and installs as its own app.
+Four versions of the same app were made to compare them. Each is on its own branch, as a complete Flutter project that installs as its own app.
 
-| Folder | Personality | Layout | Where the map is |
+| Design | Branch | Personality | Where the map is |
 |---|---|---|---|
-| `design 1 (Mono Cards)` | A ticket in your hand | One tall ticket with a torn stub | On the back of the ticket |
-| `design 2 (Soft Glass Stack)` | A window seat | Clear view on top, centred glass below | In a rounded window |
-| `design 3 (Map First Bento)` | A control board | Large map, tight unequal tiles | It is the screen |
-| `design 4 (Warm Editorial)` | A travel magazine | Cover photo, one left column for times | Full-width picture |
+| 1 Mono Cards | `design-1-mono-cards` | A ticket in your hand | On the back of the ticket |
+| 2 Soft Glass Stack | `design-2-soft-glass` | A window seat | In a rounded window |
+| 3 Map First Bento | `design-3-map-first` | A control board | It is the screen |
+| 4 Warm Editorial | `design-4-warm-editorial` | A travel magazine | Full-width picture |
 
-Run one, with its folder name in quotes:
-
-    cd "designs/design 1 (Mono Cards)"
-    flutter run
-
-Once a design is chosen, it moves into `naqlplus/` and this folder is deleted.
+Only design 2 has every functionality. The others have Home and Trip details.

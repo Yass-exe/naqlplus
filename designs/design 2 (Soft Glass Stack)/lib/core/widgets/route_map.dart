@@ -4,24 +4,24 @@ import 'package:latlong2/latlong.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/models/trip.dart';
 import '../../data/providers.dart';
+import '../geo.dart';
 
-/// A quiet map: faded streets, and one line between two stops, or every route
-/// of several trips. Without internet, the lines stay visible on a plain
-/// background.
-class RouteMap extends ConsumerWidget {
+/// A quiet map: faded streets, and one line between two stops, or several
+/// routes. Without internet, the lines stay visible on a plain background.
+class RouteMap extends StatelessWidget {
   const RouteMap({
-    required this.trips,
+    required this.paths,
     required this.label,
     this.padding = const EdgeInsets.all(48),
     this.creditCentred = false,
     this.progress,
+    this.vehicle = LucideIcons.bus,
     super.key,
   });
 
   /// Can be empty: the map then shows the region.
-  final List<Trip> trips;
+  final List<List<LatLng>> paths;
 
   /// Read aloud by screen readers.
   final String label;
@@ -32,40 +32,13 @@ class RouteMap extends ConsumerWidget {
   /// Keeps the map credit clear of rounded corners.
   final bool creditCentred;
 
-  /// Draws a bus on the line: 0 is the departure, 1 the destination.
+  /// Draws a vehicle on the line: 0 is the departure, 1 the destination.
   final double? progress;
-
-  LatLng _busPosition(double progress) {
-    final trip = trips.first;
-    final place = progress.clamp(0, 1) * (trip.path.length - 1);
-    final index = place.floor().clamp(0, trip.path.length - 2);
-    final (a, b) = (trip.path[index], trip.path[index + 1]);
-    final part = place - index;
-    return LatLng(
-      a.latitude + (b.latitude - a.latitude) * part,
-      a.longitude + (b.longitude - a.longitude) * part,
-    );
-  }
-
-  // Removes most colour from the tiles and tints them to match the theme.
-  static const _lightTiles = ColorFilter.matrix([
-    0.10, 0.31, 0.04, 0, 118, //
-    0.10, 0.31, 0.04, 0, 128,
-    0.10, 0.31, 0.04, 0, 136,
-    0, 0, 0, 1, 0,
-  ]);
-  static const _darkTiles = ColorFilter.matrix([
-    -0.09, -0.28, -0.03, 0, 118, //
-    -0.09, -0.28, -0.03, 0, 144,
-    -0.09, -0.28, -0.03, 0, 162,
-    0, 0, 0, 1, 0,
-  ]);
+  final IconData vehicle;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final isLight = Theme.of(context).brightness == Brightness.light;
-    final showTiles = ref.watch(mapTilesEnabledProvider);
     return Semantics(
       label: label,
       image: true,
@@ -74,10 +47,10 @@ class RouteMap extends ConsumerWidget {
           backgroundColor: colors.surfaceContainer,
           initialCenter: const LatLng(36.62, 3.2),
           initialZoom: 8,
-          initialCameraFit: trips.isEmpty
+          initialCameraFit: paths.isEmpty
               ? null
               : CameraFit.coordinates(
-                  coordinates: [for (final trip in trips) ...trip.path],
+                  coordinates: [for (final path in paths) ...path],
                   padding: padding,
                 ),
           interactionOptions: const InteractionOptions(
@@ -85,19 +58,12 @@ class RouteMap extends ConsumerWidget {
           ),
         ),
         children: [
-          if (showTiles)
-            ColorFiltered(
-              colorFilter: isLight ? _lightTiles : _darkTiles,
-              child: TileLayer(
-                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                userAgentPackageName: 'dz.naqlplus.app',
-              ),
-            ),
+          const MapTiles(),
           PolylineLayer(
             polylines: [
-              for (final trip in trips)
+              for (final path in paths)
                 Polyline(
-                  points: trip.path,
+                  points: path,
                   strokeWidth: 5,
                   color: colors.primary,
                   borderStrokeWidth: 3,
@@ -107,20 +73,20 @@ class RouteMap extends ConsumerWidget {
           ),
           MarkerLayer(
             markers: [
-              for (final trip in trips) ...[
+              for (final path in paths) ...[
                 Marker(
-                  point: trip.from.position,
+                  point: path.first,
                   width: 20,
                   height: 20,
-                  // Only one trip has a clear start and end.
+                  // Only one route has a clear start and end.
                   child: _StopDot(
-                    fill: trips.length == 1
+                    fill: paths.length == 1
                         ? colors.surfaceContainerLowest
                         : colors.primary,
                   ),
                 ),
                 Marker(
-                  point: trip.to.position,
+                  point: path.last,
                   width: 20,
                   height: 20,
                   child: _StopDot(fill: colors.primary),
@@ -128,7 +94,7 @@ class RouteMap extends ConsumerWidget {
               ],
               if (progress case final progress?)
                 Marker(
-                  point: _busPosition(progress),
+                  point: pointAlong(paths.first, progress),
                   width: 40,
                   height: 40,
                   child: DecoratedBox(
@@ -141,7 +107,7 @@ class RouteMap extends ConsumerWidget {
                       ),
                     ),
                     child: Icon(
-                      LucideIcons.bus,
+                      vehicle,
                       size: 20,
                       color: colors.onTertiaryContainer,
                     ),
@@ -149,20 +115,7 @@ class RouteMap extends ConsumerWidget {
                 ),
             ],
           ),
-          if (showTiles)
-            Align(
-              alignment: creditCentred
-                  ? Alignment.bottomCenter
-                  : AlignmentDirectional.bottomEnd,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                child: Text(
-                  '© OpenStreetMap contributors',
-                  textDirection: TextDirection.ltr,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-            ),
+          MapCredit(centred: creditCentred),
         ],
       ),
     );
@@ -185,4 +138,61 @@ class _StopDot extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Streets with most of their colour removed, tinted to match the theme.
+class MapTiles extends ConsumerWidget {
+  const MapTiles({super.key});
+
+  static const _lightTiles = ColorFilter.matrix([
+    0.10, 0.31, 0.04, 0, 118, //
+    0.10, 0.31, 0.04, 0, 128,
+    0.10, 0.31, 0.04, 0, 136,
+    0, 0, 0, 1, 0,
+  ]);
+  static const _darkTiles = ColorFilter.matrix([
+    -0.09, -0.28, -0.03, 0, 118, //
+    -0.09, -0.28, -0.03, 0, 144,
+    -0.09, -0.28, -0.03, 0, 162,
+    0, 0, 0, 1, 0,
+  ]);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(mapTilesEnabledProvider)) return const SizedBox.shrink();
+    return ColorFiltered(
+      colorFilter: Theme.of(context).brightness == Brightness.light
+          ? _lightTiles
+          : _darkTiles,
+      child: TileLayer(
+        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        userAgentPackageName: 'dz.naqlplus.app',
+      ),
+    );
+  }
+}
+
+/// The credit OpenStreetMap asks for on every map.
+class MapCredit extends ConsumerWidget {
+  const MapCredit({this.centred = false, super.key});
+
+  final bool centred;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(mapTilesEnabledProvider)) return const SizedBox.shrink();
+    return Align(
+      alignment: centred
+          ? Alignment.bottomCenter
+          : AlignmentDirectional.bottomEnd,
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Text(
+          '© OpenStreetMap contributors',
+          textDirection: TextDirection.ltr,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ),
+    );
+  }
 }
