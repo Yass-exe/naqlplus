@@ -267,19 +267,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get otherDay => 'يوم آخر';
 
   @override
-  String get seeBuses => 'عرض الحافلات';
+  String get travelHow => 'كيف تريد أن تسافر؟';
 
   @override
-  String busCount(int count) {
+  String get travelBus => 'حافلة جماعية';
+
+  @override
+  String get travelBusBody => 'أرخص مقعد، مع ناقلين محليين';
+
+  @override
+  String get travelRegular => 'عربة NaqlPlus العادية';
+
+  @override
+  String get travelRegularBody => '15 مقعدًا، ركاب أقل';
+
+  @override
+  String get travelComfort => 'عربة NaqlPlus المريحة';
+
+  @override
+  String get travelComfortBody => '15 مقعدًا، أحدث وأوسع';
+
+  @override
+  String priceFrom(int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return 'من $amountString دج';
+  }
+
+  @override
+  String get seeDepartures => 'عرض الرحلات';
+
+  @override
+  String departureCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count حافلة',
-      many: '$count حافلة',
-      few: '$count حافلات',
-      two: 'حافلتان',
-      one: 'حافلة واحدة',
-      zero: 'لا توجد حافلات',
+      other: '$count رحلة',
+      many: '$count رحلة',
+      few: '$count رحلات',
+      two: 'رحلتان',
+      one: 'رحلة واحدة',
+      zero: 'لا توجد رحلات',
     );
     return '$_temp0';
   }
@@ -295,7 +325,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String noTripsBody(String from, String to) {
-    return 'لا توجد حافلة من $from إلى $to في هذا اليوم. جرّب يومًا آخر أو محطة أخرى.';
+    return 'لا توجد رحلة من $from إلى $to في هذا اليوم. جرّب يومًا آخر أو محطة أو وسيلة أخرى.';
   }
 
   @override
@@ -630,22 +660,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get kindShared => 'مشتركة';
-
-  @override
   String get kindComfort => 'عربة نقل مريحة';
 
   @override
   String get kindRegular => 'عربة نقل عادية';
 
   @override
-  String get kindSharedBody => 'مقعد واحد في عربة عادية مع ركاب آخرين';
+  String get kindComfortBody => 'العربة كاملة وأحدث، حتى 15 شخصًا';
 
   @override
-  String get kindComfortBody => 'عربة أحدث، حتى 15 شخصًا';
-
-  @override
-  String get kindRegularBody => 'حتى 15 شخصًا';
+  String get kindRegularBody => 'العربة كاملة، حتى 15 شخصًا';
 
   @override
   String get payment => 'الدفع';
@@ -1245,7 +1269,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get a2 =>
-      'تُدفع الحافلات نقدًا على متنها. وتُدفع العربات نقدًا أو من المحفظة أو بالبطاقة.';
+      'تُدفع مقاعد الحافلات والعربات نقدًا على متنها. وتُدفع الرحلات الخاصة نقدًا أو من المحفظة أو بالبطاقة.';
 
   @override
   String get q3 => 'من هم السائقون؟';

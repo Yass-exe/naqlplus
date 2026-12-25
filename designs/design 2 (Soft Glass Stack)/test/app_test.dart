@@ -211,8 +211,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tizi Ouzou').last);
     await tester.pumpAndSettle();
-    await tapText(tester, 'See buses');
-    expect(find.text('Tomorrow, 6 buses'), findsOneWidget);
+    await tapText(tester, 'See departures');
+    expect(find.text('Tomorrow, 6 departures'), findsOneWidget);
 
     // Sorted by price, the cheapest opens first: 180 - 20.
     await tapText(tester, 'Price');
@@ -247,11 +247,29 @@ void main() {
     await openApp(tester);
     await logInDemo(tester);
     await tapText(tester, 'Find a trip');
-    await tapText(tester, 'See buses');
+    await tapText(tester, 'See departures');
     await tapText(tester, 'See trip');
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.text('See trip'), findsOneWidget);
+  });
+
+  testWidgets('three ways to travel, each a bit dearer', (tester) async {
+    await openApp(tester);
+    await logInDemo(tester);
+    await tapText(tester, 'Find a trip');
+    // The cheapest seat of the day, Boumerdès to Algiers.
+    for (final price in ['from 130 DA', 'from 200 DA', 'from 240 DA']) {
+      expect(find.text(price), findsOneWidget);
+    }
+    await tapText(tester, 'NaqlPlus comfort van');
+    await tapText(tester, 'See departures');
+    expect(find.text('Tomorrow, 3 departures'), findsOneWidget);
+    expect(find.text('240 DA'), findsNWidgets(3));
+    await tapText(tester, 'See trip');
+    expect(find.text('Comfort van, 15 seats'), findsOneWidget);
+    await tapText(tester, 'Book 1 seat');
+    expect(find.text("You're booked, Amina"), findsOneWidget);
   });
 
   testWidgets('says so when no bus runs', (tester) async {
@@ -261,7 +279,7 @@ void main() {
     await tapText(tester, 'Going to');
     await tester.tap(find.text('Tipaza').last);
     await tester.pumpAndSettle();
-    await tapText(tester, 'See buses');
+    await tapText(tester, 'See departures');
     expect(find.text('No trips this time'), findsOneWidget);
     await tapText(tester, 'Change my search');
     expect(find.text('Leaving from'), findsOneWidget);
@@ -271,7 +289,7 @@ void main() {
     await openApp(tester);
     await logInDemo(tester);
     await tapText(tester, 'Find a trip');
-    await tapText(tester, 'See buses');
+    await tapText(tester, 'See departures');
     await tapText(tester, '08:00');
     await tapText(tester, 'See trip');
     final button = tester.widget<FilledButton>(

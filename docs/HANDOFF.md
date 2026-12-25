@@ -20,7 +20,8 @@ Not built: operator and admin screens, backend, real GPS, real payments.
 A note with a UML diagram for each functionality: `~/obsidian/AI/naqlplus.md`.
 
 - Platforms: **web and Android only**, decided on 2026-12-24. The iOS and Linux folders were removed. `flutter create --platforms=ios .` brings one back.
-- Vehicles: **buses and our own vans only**, decided on 2026-12-25. No taxis or cars. A van takes 15 people and is Regular or Comfort. Shared is one seat in a regular van.
+- Vehicles: **buses and our own vans only**, decided on 2026-12-25. No taxis or cars. A van takes 15 people and is Regular or Comfort.
+- **Three ways to travel**, chosen on the search page: community bus, NaqlPlus regular van (about 1.3 times the bus price), NaqlPlus comfort van (about 1.6 times). Prices are per seat, set in `_seatPrice` in `fake_trip_repository.dart`. Ride now hires a whole van.
 - This branch is a design test. The user will move the parts they like to the final branch.
 - `lib/data/providers/sources.dart` is the only file to change when the backend exists.
 - `lib/data/fake/demo_pace.dart` sets how fast the demo rides, offers and approvals go.

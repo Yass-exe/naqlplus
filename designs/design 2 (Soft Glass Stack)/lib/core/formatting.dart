@@ -1,9 +1,32 @@
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models/stop.dart';
 import '../data/models/trip.dart';
 import 'l10n/app_localizations.dart';
+
+/// The icon, name and description of a way to travel.
+(IconData, String, String) travelWords(
+  AppLocalizations l10n,
+  TravelKind kind,
+) => switch (kind) {
+  TravelKind.communityBus => (
+    LucideIcons.bus,
+    l10n.travelBus,
+    l10n.travelBusBody,
+  ),
+  TravelKind.regularVan => (
+    LucideIcons.van,
+    l10n.travelRegular,
+    l10n.travelRegularBody,
+  ),
+  TravelKind.comfortVan => (
+    LucideIcons.sparkles,
+    l10n.travelComfort,
+    l10n.travelComfortBody,
+  ),
+};
 
 extension AppFormatting on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
@@ -19,10 +42,14 @@ extension AppFormatting on BuildContext {
     to,
   ].map((stop) => stopName(stop).replaceAll(' ', '\u00a0')).join(' – ');
 
-  String vehicleName(Trip trip) => switch (trip.vehicle) {
-    'Minibus' => l10n.minibus,
-    'Coach' => l10n.coach,
-    final other => other,
+  String vehicleName(Trip trip) => switch (trip.kind) {
+    TravelKind.regularVan => l10n.kindRegular,
+    TravelKind.comfortVan => l10n.kindComfort,
+    TravelKind.communityBus => switch (trip.vehicle) {
+      'Minibus' => l10n.minibus,
+      'Coach' => l10n.coach,
+      final other => other,
+    },
   };
 
   String formatTime(DateTime time) =>

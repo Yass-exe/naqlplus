@@ -17,7 +17,9 @@ class WindowMap extends StatelessWidget {
   }) : paths = [trip.path],
        ends = (trip.from, trip.to),
        label = null,
-       vehicle = LucideIcons.bus;
+       vehicle = trip.kind == TravelKind.communityBus
+           ? LucideIcons.bus
+           : LucideIcons.van;
 
   /// Any routes, such as every trip taken or the way of a van.
   const WindowMap.paths({

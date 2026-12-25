@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/formatting.dart';
 import '../../core/widgets/busy_button.dart';
+import '../../core/widgets/choice_row.dart';
 import '../../core/widgets/glass.dart';
 import '../../core/widgets/glass_page.dart';
 import '../../core/widgets/load_error.dart';
@@ -136,13 +137,20 @@ class _PricesScreenState extends ConsumerState<PricesScreen> {
             child: Column(
               children: [
                 for (final kind in RideKind.values)
-                  _KindRow(
-                    kind: kind,
-                    price: plan.priceOf(kind),
-                    isSelected: kind == draft.kind,
-                    onTap: () =>
-                        ref.read(rideDraftProvider.notifier).kind(kind),
-                  ),
+                  if (kindWords(l10n, kind) case (
+                    final icon,
+                    final name,
+                    final body,
+                  ))
+                    ChoiceRow(
+                      icon: icon,
+                      title: name,
+                      body: body,
+                      price: l10n.price(plan.priceOf(kind)),
+                      isSelected: kind == draft.kind,
+                      onTap: () =>
+                          ref.read(rideDraftProvider.notifier).kind(kind),
+                    ),
               ],
             ),
           ),
@@ -181,78 +189,6 @@ class _PricesScreenState extends ConsumerState<PricesScreen> {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _KindRow extends StatelessWidget {
-  const _KindRow({
-    required this.kind,
-    required this.price,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final RideKind kind;
-  final int price;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final (icon, name, body) = kindWords(context.l10n, kind);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-      child: Semantics(
-        selected: isSelected,
-        child: Material(
-          color: isSelected
-              ? colors.surfaceContainerLowest.withValues(alpha: 0.85)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(24),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              child: Row(
-                children: [
-                  Icon(
-                    icon,
-                    size: 28,
-                    color: isSelected ? colors.primary : colors.onSurface,
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: double.infinity,
-                          child: Wrap(
-                            alignment: WrapAlignment.spaceBetween,
-                            spacing: 12,
-                            children: [
-                              Text(name, style: text.titleMedium),
-                              Text(
-                                context.l10n.price(price),
-                                style: text.titleMedium,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Text(body, style: text.bodyMedium),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

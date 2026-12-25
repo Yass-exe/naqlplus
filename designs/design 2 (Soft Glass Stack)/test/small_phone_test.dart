@@ -63,7 +63,7 @@ void main() {
       await tapText(tester, l10n.chooseFrom);
       await tester.tapAt(const Offset(160, 5));
       await tester.pumpAndSettle();
-      await tapText(tester, l10n.seeBuses);
+      await tapText(tester, l10n.seeDepartures);
       await tapText(tester, '07:30');
       await tapText(tester, l10n.seeTrip);
       await tapOn(tester, find.byTooltip(l10n.morePlaces));

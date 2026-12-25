@@ -13,7 +13,7 @@ import '../../data/providers.dart';
 
 enum _Sort { time, price }
 
-/// The buses found, as a stack of glass cards.
+/// The departures found, as a stack of glass cards.
 class ResultsScreen extends ConsumerStatefulWidget {
   const ResultsScreen({super.key});
 
@@ -51,10 +51,15 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
+                  travelWords(l10n, search.kind).$2,
+                  style: text.titleMedium,
+                  textAlign: TextAlign.center,
+                ),
+                Text(
                   trips == null
                       ? context.formatDay(search.day)
                       : '${context.formatDay(search.day)}${context.comma}'
-                            '${l10n.busCount(trips.length)}',
+                            '${l10n.departureCount(trips.length)}',
                   style: text.bodyLarge,
                   textAlign: TextAlign.center,
                 ),
@@ -93,9 +98,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
             onSee: (card) => context.push('/trips/${card.trip.id}'),
           ),
           AsyncError() => GlassPanel(
-            child: LoadError(
-              onRetry: () => ref.invalidate(searchResultsProvider),
-            ),
+            child: LoadError(onRetry: () => retrySearch(ref)),
           ),
           _ => Skeletonizer.zone(
             child: Bone(height: 460, borderRadius: BorderRadius.circular(36)),

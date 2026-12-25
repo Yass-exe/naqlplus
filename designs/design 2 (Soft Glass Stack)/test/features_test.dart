@@ -149,7 +149,7 @@ void main() {
     expect(find.textContaining('Near '), findsOneWidget);
     await tapText(tester, 'See prices');
     expect(find.text('Choose your ride'), findsNothing);
-    for (final kind in ['Shared', 'Regular van', 'Comfort van']) {
+    for (final kind in ['Regular van', 'Comfort van']) {
       expect(find.text(kind), findsOneWidget);
     }
     expect(find.text('Taxi'), findsNothing);

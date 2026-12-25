@@ -2,9 +2,8 @@ import 'package:latlong2/latlong.dart';
 
 import 'stop.dart';
 
-/// Every ride is in one of our vans. Shared is one seat in a regular van.
+/// A ride hires a whole van. Single seats are sold on trips.
 enum RideKind {
-  shared(seats: 1, rate: 0.65),
   regular(seats: 15, rate: 1.7),
   comfort(seats: 15, rate: 2.3);
 

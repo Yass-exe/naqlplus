@@ -7,18 +7,19 @@ import '../../data/models/ride.dart';
 import '../../data/repositories/ride_repository.dart';
 import '../../data/repositories/wallet_repository.dart';
 
-(IconData, String, String) kindWords(
-  AppLocalizations l10n,
-  RideKind kind,
-) => switch (kind) {
-  RideKind.shared => (LucideIcons.users, l10n.kindShared, l10n.kindSharedBody),
-  RideKind.regular => (LucideIcons.van, l10n.kindRegular, l10n.kindRegularBody),
-  RideKind.comfort => (
-    LucideIcons.sparkles,
-    l10n.kindComfort,
-    l10n.kindComfortBody,
-  ),
-};
+(IconData, String, String) kindWords(AppLocalizations l10n, RideKind kind) =>
+    switch (kind) {
+      RideKind.regular => (
+        LucideIcons.van,
+        l10n.kindRegular,
+        l10n.kindRegularBody,
+      ),
+      RideKind.comfort => (
+        LucideIcons.sparkles,
+        l10n.kindComfort,
+        l10n.kindComfortBody,
+      ),
+    };
 
 String payWords(AppLocalizations l10n, PayWith payWith) => switch (payWith) {
   PayWith.cash => l10n.payCash,

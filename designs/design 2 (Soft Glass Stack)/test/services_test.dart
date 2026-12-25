@@ -123,10 +123,11 @@ void main() {
     });
 
     test('canceled before the start give the money and code back', () async {
+      await wallets.topUp('amina', 5000);
       final before = wallets.of('amina').balance;
       final ride = await rides.request(
         'amina',
-        ask(payWith: PayWith.wallet, promo: 'marhaba', kind: RideKind.shared),
+        ask(payWith: PayWith.wallet, promo: 'marhaba'),
       );
       expect(ride.discount, greaterThan(0));
       expect(wallets.of('amina').balance, before - ride.price);

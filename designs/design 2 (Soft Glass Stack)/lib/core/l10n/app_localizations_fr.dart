@@ -265,16 +265,47 @@ class AppLocalizationsFr extends AppLocalizations {
   String get otherDay => 'Autre jour';
 
   @override
-  String get seeBuses => 'Voir les bus';
+  String get travelHow => 'Comment voulez-vous voyager ?';
 
   @override
-  String busCount(int count) {
+  String get travelBus => 'Bus collectif';
+
+  @override
+  String get travelBusBody =>
+      'La place la moins chère, avec les transporteurs locaux';
+
+  @override
+  String get travelRegular => 'Van standard NaqlPlus';
+
+  @override
+  String get travelRegularBody => '15 places, moins de passagers';
+
+  @override
+  String get travelComfort => 'Van confort NaqlPlus';
+
+  @override
+  String get travelComfortBody => '15 places, plus récent et spacieux';
+
+  @override
+  String priceFrom(int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return 'dès $amountString DA';
+  }
+
+  @override
+  String get seeDepartures => 'Voir les départs';
+
+  @override
+  String departureCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bus',
-      one: '1 bus',
-      zero: 'aucun bus',
+      other: '$count départs',
+      one: '1 départ',
+      zero: 'aucun départ',
     );
     return '$_temp0';
   }
@@ -290,7 +321,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String noTripsBody(String from, String to) {
-    return 'Aucun bus ne va de $from à $to ce jour-là. Essayez un autre jour ou un autre arrêt.';
+    return 'Aucun départ de $from à $to ce jour-là. Essayez un autre jour, un autre arrêt ou un autre transport.';
   }
 
   @override
@@ -616,23 +647,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get kindShared => 'Partagé';
-
-  @override
   String get kindComfort => 'Van confort';
 
   @override
   String get kindRegular => 'Van standard';
 
   @override
-  String get kindSharedBody =>
-      '1 place dans un van standard, avec d\'autres passagers';
+  String get kindComfortBody => 'Le van entier, récent, jusqu\'à 15 personnes';
 
   @override
-  String get kindComfortBody => 'Van récent, jusqu\'à 15 personnes';
-
-  @override
-  String get kindRegularBody => 'Jusqu\'à 15 personnes';
+  String get kindRegularBody => 'Le van entier, jusqu\'à 15 personnes';
 
   @override
   String get payment => 'Paiement';
@@ -1226,7 +1250,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get a2 =>
-      'Les bus se paient en espèces à bord. Les courses en espèces, avec le portefeuille ou la carte.';
+      'Les places de bus et de van se paient en espèces à bord. Les courses en espèces, avec le portefeuille ou la carte.';
 
   @override
   String get q3 => 'Qui sont les chauffeurs ?';
