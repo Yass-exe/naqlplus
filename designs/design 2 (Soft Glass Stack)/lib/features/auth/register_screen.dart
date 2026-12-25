@@ -82,10 +82,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           const SizedBox(height: 24),
           TextFormField(
             controller: _name,
-            validator: (value) {
-              final length = (value ?? '').trim().length;
-              return length < 2 || length > 24 ? l10n.errorName : null;
-            },
+            validator: (value) => isName(value ?? '') ? null : l10n.errorName,
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.next,
             autofillHints: const [AutofillHints.givenName],

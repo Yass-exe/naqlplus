@@ -1,12 +1,12 @@
 {
-    "name": "naqlplus",
-    "short_name": "naqlplus",
+    "name": "NaqlPlus",
+    "short_name": "NaqlPlus",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#1C4A5E",
+    "theme_color": "#1C4A5E",
+    "description": "Book buses, order rides and plan group trips across Algeria.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

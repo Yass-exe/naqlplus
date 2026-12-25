@@ -9,6 +9,7 @@ import '../../core/widgets/forward_icon.dart';
 import '../../core/widgets/glass.dart';
 import '../../core/widgets/pick_chip.dart';
 import '../../data/models/booking.dart';
+import '../../data/models/driver_work.dart';
 import '../../data/providers.dart';
 
 /// Slides over Home when the passenger swipes, or taps their icon. Every line
@@ -29,6 +30,9 @@ class SideBar extends ConsumerWidget {
     final trips = (history ?? <Booking>[])
         .where((booking) => booking.status != BookingStatus.canceled)
         .length;
+    final places = ref.watch(savedPlacesProvider).value;
+    final wallet = ref.watch(walletProvider).value;
+    final work = ref.watch(driverWorkProvider).value;
     final language = Localizations.localeOf(context).languageCode;
 
     void open(String path) {
@@ -50,78 +54,72 @@ class SideBar extends ConsumerWidget {
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsetsDirectional.fromSTEB(
-                              24,
-                              14,
-                              10,
-                              14,
-                            ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    passenger.name,
-                                    style: text.displaySmall?.copyWith(
-                                      color: colors.tertiary,
-                                    ),
-                                  ),
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          24,
+                          14,
+                          10,
+                          14,
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                passenger.name,
+                                style: text.displaySmall?.copyWith(
+                                  color: colors.tertiary,
                                 ),
-                                IconButton(
-                                  onPressed: () => Navigator.of(context).pop(),
-                                  tooltip: l10n.closeMenu,
-                                  icon: const Icon(LucideIcons.x),
-                                ),
-                              ],
-                            ),
-                          ),
-                          _MenuRow(
-                            icon: LucideIcons.user,
-                            title: l10n.menuProfile,
-                            detail: '@${passenger.username}',
-                            isLatin: true,
-                            onTap: () => open('/profile'),
-                          ),
-                          _MenuRow(
-                            icon: LucideIcons.history,
-                            title: l10n.menuHistory,
-                            detail: switch (history) {
-                              null => '',
-                              _ when trips == 0 => l10n.noTravelYet,
-                              _ => l10n.travelTrips(trips),
-                            },
-                            onTap: () => open('/history'),
-                          ),
-                          _MenuRow(
-                            icon: LucideIcons.heart,
-                            title: l10n.menuFavorites,
-                            detail: favorites == null
-                                ? ''
-                                : l10n.savedCount(favorites.length),
-                            onTap: () => open('/favorites'),
-                          ),
-                          _MenuRow(
-                            icon: LucideIcons.mapPin,
-                            title: l10n.menuFrequent,
-                            detail: switch (destinations) {
-                              null => '',
-                              [] => l10n.noTravelYet,
-                              [final first, ...] => l10n.mostly(
-                                context.stopName(first.to),
                               ),
-                            },
-                            onTap: () => open('/destinations'),
+                            ),
+                            IconButton(
+                              onPressed: () => Navigator.of(context).pop(),
+                              tooltip: l10n.closeMenu,
+                              icon: const Icon(LucideIcons.x),
+                            ),
+                          ],
+                        ),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.user,
+                        title: l10n.menuProfile,
+                        detail: '@${passenger.username}',
+                        isLatin: true,
+                        onTap: () => open('/profile'),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.history,
+                        title: l10n.menuHistory,
+                        detail: switch (history) {
+                          null => '',
+                          _ when trips == 0 => l10n.noTravelYet,
+                          _ => l10n.travelTrips(trips),
+                        },
+                        onTap: () => open('/history'),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.heart,
+                        title: l10n.menuFavorites,
+                        detail: favorites == null
+                            ? ''
+                            : l10n.savedCount(favorites.length),
+                        onTap: () => open('/favorites'),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.mapPin,
+                        title: l10n.menuFrequent,
+                        detail: switch (destinations) {
+                          null => '',
+                          [] => l10n.noTravelYet,
+                          [final first, ...] => l10n.mostly(
+                            context.stopName(first.to),
                           ),
-                        ],
+                        },
+                        onTap: () => open('/destinations'),
                       ),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                        padding: const EdgeInsets.fromLTRB(24, 14, 24, 18),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -158,6 +156,49 @@ class SideBar extends ConsumerWidget {
                             ),
                           ],
                         ),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.star,
+                        title: l10n.savedPlaces,
+                        detail: places == null
+                            ? ''
+                            : l10n.placesCount(places.length),
+                        onTap: () => open('/places'),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.wallet,
+                        title: l10n.wallet,
+                        detail: l10n.price(wallet?.balance ?? 0),
+                        onTap: () => open('/wallet'),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.bell,
+                        title: l10n.notices,
+                        detail: l10n.unread(ref.watch(unreadProvider)),
+                        onTap: () => open('/notices'),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.users,
+                        title: l10n.groups,
+                        detail: l10n.groupDetail,
+                        onTap: () => open('/groups'),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.steeringWheel,
+                        title: l10n.drive,
+                        detail: switch (work?.approval) {
+                          DriverApproval.approved =>
+                            work!.isOnline ? l10n.online : l10n.offline,
+                          DriverApproval.pending => l10n.drivePending,
+                          _ => l10n.driveOff,
+                        },
+                        onTap: () => open('/drive'),
+                      ),
+                      _MenuRow(
+                        icon: LucideIcons.lifeBuoy,
+                        title: l10n.help,
+                        detail: l10n.helpShort,
+                        onTap: () => open('/help'),
                       ),
                     ],
                   ),

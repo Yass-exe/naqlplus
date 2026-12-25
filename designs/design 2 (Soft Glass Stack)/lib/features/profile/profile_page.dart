@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/formatting.dart';
 import '../../core/widgets/forward_icon.dart';
 import '../../core/widgets/glass.dart';
+import '../../core/widgets/glass_page.dart';
 import '../../core/widgets/photo_background.dart';
 import '../../core/widgets/theme_switch_button.dart';
 import '../../core/widgets/window_map.dart';
@@ -44,7 +45,12 @@ class ProfilePage extends ConsumerWidget {
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+                  padding: EdgeInsets.fromLTRB(
+                    pageInset(context),
+                    8,
+                    pageInset(context),
+                    8,
+                  ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -59,7 +65,20 @@ class ProfilePage extends ConsumerWidget {
                               icon: const BackButtonIcon(),
                             ),
                           ),
-                          const Glass(child: ThemeSwitchButton()),
+                          Row(
+                            children: [
+                              Glass(
+                                child: IconButton(
+                                  onPressed: () =>
+                                      context.push('/profile/edit'),
+                                  tooltip: l10n.editProfile,
+                                  icon: const Icon(LucideIcons.pencil),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              const Glass(child: ThemeSwitchButton()),
+                            ],
+                          ),
                         ],
                       ),
                       const SizedBox(height: 24),
@@ -117,11 +136,11 @@ class _Travels extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 26),
         child: Column(
           children: [
-            WindowMap.travels(
+            WindowMap.paths(
               // The map only frames its routes once, so a new trip needs a
               // new map.
               key: ValueKey(trips.length),
-              trips: trips,
+              paths: [for (final trip in trips) trip.path],
               label: l10n.travelMap,
               height: 230,
             ),

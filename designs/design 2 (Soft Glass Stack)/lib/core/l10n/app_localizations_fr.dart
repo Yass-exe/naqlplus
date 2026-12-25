@@ -126,9 +126,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get notReadyYet => 'Cette partie n\'est pas encore prête.';
-
-  @override
   String get loadFailed => 'Impossible de charger les trajets.';
 
   @override
@@ -552,4 +549,747 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coach => 'Autocar';
+
+  @override
+  String get modeBus => 'Bus';
+
+  @override
+  String get modeRide => 'Course';
+
+  @override
+  String get rideWhere => 'Où va-t-on ?';
+
+  @override
+  String get ridePrepare => 'Préparer une course';
+
+  @override
+  String get pickup => 'Départ';
+
+  @override
+  String get destination => 'Destination';
+
+  @override
+  String get chooseDestination => 'Choisir un lieu';
+
+  @override
+  String get addStop => 'Ajouter un arrêt';
+
+  @override
+  String get extraStop => 'Arrêt en chemin';
+
+  @override
+  String get removeStop => 'Retirer l\'arrêt';
+
+  @override
+  String get onMap => 'Choisir sur la carte';
+
+  @override
+  String get moveMap => 'Déplacez la carte sous le repère.';
+
+  @override
+  String get useThisPlace => 'Utiliser ce lieu';
+
+  @override
+  String get leaveNow => 'Maintenant';
+
+  @override
+  String get leaveLater => 'Plus tard';
+
+  @override
+  String get seePrices => 'Voir les prix';
+
+  @override
+  String get samePlace => 'Choisissez deux lieux différents.';
+
+  @override
+  String get tooSoon => 'Choisissez une heure à venir.';
+
+  @override
+  String get zoomIn => 'Zoomer';
+
+  @override
+  String get zoomOut => 'Dézoomer';
+
+  @override
+  String rideFacts(String km, int minutes) {
+    return '$km km, environ $minutes min';
+  }
+
+  @override
+  String get kindShared => 'Partagé';
+
+  @override
+  String get kindTaxi => 'Taxi';
+
+  @override
+  String get kindComfort => 'Confort';
+
+  @override
+  String get kindVan => 'Van';
+
+  @override
+  String get kindSharedBody => '1 place, avec d\'autres passagers';
+
+  @override
+  String get kindTaxiBody => 'Jusqu\'à 4 personnes';
+
+  @override
+  String get kindComfortBody => 'Voitures récentes, jusqu\'à 4';
+
+  @override
+  String get kindVanBody => 'Jusqu\'à 7 personnes';
+
+  @override
+  String get payment => 'Paiement';
+
+  @override
+  String get payCash => 'Espèces';
+
+  @override
+  String get payWallet => 'Portefeuille';
+
+  @override
+  String get payCard => 'Edahabia';
+
+  @override
+  String get promo => 'Code promo';
+
+  @override
+  String get apply => 'Appliquer';
+
+  @override
+  String promoOn(String code, int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$code : -$amountString DA';
+  }
+
+  @override
+  String get promoRemove => 'Retirer le code';
+
+  @override
+  String get promoUnknown => 'Ce code n\'existe pas.';
+
+  @override
+  String get promoUsed => 'Vous avez déjà utilisé ce code.';
+
+  @override
+  String get requestRide => 'Commander';
+
+  @override
+  String get reserveRide => 'Réserver';
+
+  @override
+  String get noBalance => 'Solde insuffisant. Rechargez ou payez autrement.';
+
+  @override
+  String get noCard => 'Ajoutez d\'abord une carte au portefeuille.';
+
+  @override
+  String get rideBusy => 'Vous avez déjà une course en cours.';
+
+  @override
+  String get rideSearching => 'Recherche d\'un chauffeur';
+
+  @override
+  String get rideSearchingBody =>
+      'Nous contactons les chauffeurs agréés proches.';
+
+  @override
+  String rideOnWay(String name) {
+    return '$name arrive';
+  }
+
+  @override
+  String rideOnWayBody(String place) {
+    return 'Rendez-vous : $place.';
+  }
+
+  @override
+  String rideHere(String name) {
+    return '$name est là';
+  }
+
+  @override
+  String get rideHereBody => 'Vérifiez la plaque, puis donnez votre code.';
+
+  @override
+  String rideGoing(String place) {
+    return 'En route vers $place';
+  }
+
+  @override
+  String get rideGoingBody => 'Bon trajet.';
+
+  @override
+  String get rideDoneTitle => 'Vous êtes à destination';
+
+  @override
+  String get ridePlanned => 'Course réservée';
+
+  @override
+  String get ridePlannedBody =>
+      'Nous chercherons un chauffeur à l\'heure prévue.';
+
+  @override
+  String get demoStartNow => 'Démo : lancer maintenant';
+
+  @override
+  String get rideCode => 'Votre code';
+
+  @override
+  String get cancelRide => 'Annuler la course';
+
+  @override
+  String get cancelRideQuestion => 'Annuler cette course ?';
+
+  @override
+  String get cancelRideBody =>
+      'C\'est gratuit tant que la course n\'a pas commencé.';
+
+  @override
+  String get rideStarted => 'La course a déjà commencé.';
+
+  @override
+  String get rideNotFound => 'Course introuvable.';
+
+  @override
+  String get rideDemoNote =>
+      'Démo : la voiture suit un trajet prévu, pas une position réelle.';
+
+  @override
+  String get rideMap => 'Carte de la course';
+
+  @override
+  String get message => 'Message';
+
+  @override
+  String get share => 'Partager';
+
+  @override
+  String get safety => 'Sécurité';
+
+  @override
+  String chatWith(String name) {
+    return 'Écrire à $name';
+  }
+
+  @override
+  String get chatHint => 'Écrire un message';
+
+  @override
+  String get send => 'Envoyer';
+
+  @override
+  String get chatEmpty => 'Dites au chauffeur où vous êtes.';
+
+  @override
+  String get quickComing => 'J\'arrive';
+
+  @override
+  String get quickWhere => 'Où êtes-vous ?';
+
+  @override
+  String get quickWait => 'Attendez-moi, s\'il vous plaît';
+
+  @override
+  String get replyOk => 'D\'accord.';
+
+  @override
+  String get replyTwo => 'J\'arrive dans deux minutes.';
+
+  @override
+  String get replyHere => 'Je suis là, feux allumés.';
+
+  @override
+  String shareText(
+    String from,
+    String to,
+    String driver,
+    String car,
+    String plate,
+  ) {
+    return 'Je suis en course NaqlPlus de $from à $to. Chauffeur : $driver, $car, plaque $plate.';
+  }
+
+  @override
+  String get shareCopied =>
+      'Détails copiés. Envoyez-les à une personne de confiance.';
+
+  @override
+  String get safetyBody => 'En cas de danger, appelez tout de suite.';
+
+  @override
+  String get police => 'Police';
+
+  @override
+  String get gendarmerie => 'Gendarmerie';
+
+  @override
+  String get civilProtection => 'Protection civile';
+
+  @override
+  String dialFailed(String number) {
+    return 'Composez le $number sur votre téléphone.';
+  }
+
+  @override
+  String get safetyTips =>
+      'Vérifiez la plaque avant de monter, asseyez-vous à l\'arrière et partagez votre trajet.';
+
+  @override
+  String rateTitle(String name) {
+    return 'Comment était $name ?';
+  }
+
+  @override
+  String starsLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étoiles',
+      one: '1 étoile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tip => 'Pourboire';
+
+  @override
+  String get noTip => 'Sans';
+
+  @override
+  String get sendRating => 'Envoyer';
+
+  @override
+  String get thanks => 'Merci pour votre note.';
+
+  @override
+  String get receipt => 'Reçu';
+
+  @override
+  String get fare => 'Prix de la course';
+
+  @override
+  String get discount => 'Réduction';
+
+  @override
+  String get rideAgain => 'Refaire cette course';
+
+  @override
+  String get yourRating => 'Votre note';
+
+  @override
+  String get segmentBuses => 'Bus';
+
+  @override
+  String get segmentRides => 'Courses';
+
+  @override
+  String get ridesEmpty => 'Vos courses apparaîtront ici.';
+
+  @override
+  String get statusScheduled => 'Réservée';
+
+  @override
+  String get statusLive => 'En cours';
+
+  @override
+  String get wallet => 'Portefeuille';
+
+  @override
+  String get balance => 'Solde';
+
+  @override
+  String get topUp => 'Recharger';
+
+  @override
+  String topUpDone(int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString DA ajoutés.';
+  }
+
+  @override
+  String get demoCard => 'Carte Edahabia de démo';
+
+  @override
+  String get addDemoCard => 'Ajouter une carte de démo';
+
+  @override
+  String get demoMoney => 'Argent de démo. Aucune vraie carte ni paiement.';
+
+  @override
+  String get movements => 'Mouvements';
+
+  @override
+  String get movementsEmpty => 'Rien pour l\'instant.';
+
+  @override
+  String get moveTopUp => 'Recharge';
+
+  @override
+  String moveRide(String place) {
+    return 'Course vers $place';
+  }
+
+  @override
+  String moveTip(String place) {
+    return 'Pourboire, course vers $place';
+  }
+
+  @override
+  String get promoCodes => 'Codes promo à essayer';
+
+  @override
+  String get promoCodesBody =>
+      'MARHABA : -20 %, NAQL50 : -50 DA. Chacun une seule fois.';
+
+  @override
+  String get savedPlaces => 'Lieux enregistrés';
+
+  @override
+  String get savedPlacesBody => 'À portée de main pour vos courses.';
+
+  @override
+  String get placeHome => 'Domicile';
+
+  @override
+  String get placeWork => 'Travail';
+
+  @override
+  String get placeOther => 'Autre';
+
+  @override
+  String get notSet => 'Pas encore défini';
+
+  @override
+  String get addPlace => 'Ajouter un lieu';
+
+  @override
+  String removePlace(String place) {
+    return 'Retirer $place';
+  }
+
+  @override
+  String get notices => 'Notifications';
+
+  @override
+  String get noticesEmpty =>
+      'Rien de nouveau. Réservations, courses et offres s\'afficheront ici.';
+
+  @override
+  String unread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nouvelles',
+      one: '1 nouvelle',
+      zero: 'Tout est lu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String noticeDriverFound(String name) {
+    return '$name est en chemin';
+  }
+
+  @override
+  String noticeArrived(String name) {
+    return '$name vous attend';
+  }
+
+  @override
+  String noticeRideDone(String place) {
+    return 'Vous êtes à $place. Notez la course.';
+  }
+
+  @override
+  String noticeRideCanceled(String place) {
+    return 'Course vers $place annulée';
+  }
+
+  @override
+  String noticeBooked(String place, String code) {
+    return 'Bus pour $place réservé, code $code';
+  }
+
+  @override
+  String noticeBusCanceled(String place) {
+    return 'Bus pour $place annulé';
+  }
+
+  @override
+  String noticeOffer(String name, String place) {
+    return '$name propose un prix pour $place';
+  }
+
+  @override
+  String noticeAccepted(String place, String name) {
+    return 'Voyage à $place confirmé avec $name';
+  }
+
+  @override
+  String get noticeApproved => 'Vous pouvez conduire avec NaqlPlus';
+
+  @override
+  String noticeHelp(String code) {
+    return 'Signalement $code bien reçu';
+  }
+
+  @override
+  String get groups => 'Voyages de groupe';
+
+  @override
+  String get groupNew => 'Nouveau voyage';
+
+  @override
+  String get groupSend => 'Demander des prix';
+
+  @override
+  String get people => 'Personnes';
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personnes',
+      one: '1 personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fewerPeople => 'Moins de personnes';
+
+  @override
+  String get morePeople => 'Plus de personnes';
+
+  @override
+  String get pickTime => 'Heure';
+
+  @override
+  String get pickDate => 'Jour';
+
+  @override
+  String get groupsEmpty => 'Aucune demande.';
+
+  @override
+  String offersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offres',
+      one: '1 offre',
+      zero: 'En attente d\'offres',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offersWaiting => 'Les transporteurs préparent leurs prix.';
+
+  @override
+  String get forGroup => 'pour tout le groupe';
+
+  @override
+  String perPerson(int amount) {
+    final intl.NumberFormat amountNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString DA par personne';
+  }
+
+  @override
+  String get acceptOffer => 'Accepter';
+
+  @override
+  String get offerAccepted => 'Offre acceptée';
+
+  @override
+  String get cancelRequest => 'Annuler ce voyage';
+
+  @override
+  String get groupTooLate => 'Annulation impossible moins de 48 h avant.';
+
+  @override
+  String get drive => 'Conduire';
+
+  @override
+  String get driveTitle => 'Conduisez avec NaqlPlus';
+
+  @override
+  String get driveBody =>
+      'Parlez-nous de votre voiture. Un administrateur vérifie chaque chauffeur.';
+
+  @override
+  String get carModel => 'Modèle de voiture';
+
+  @override
+  String get plate => 'Numéro de plaque';
+
+  @override
+  String get applyDrive => 'Envoyer ma demande';
+
+  @override
+  String get drivePending => 'Vérification en cours';
+
+  @override
+  String get drivePendingBody => 'Dans la démo, cela prend quelques secondes.';
+
+  @override
+  String get offline => 'Vous êtes hors ligne';
+
+  @override
+  String get online => 'Vous êtes en ligne';
+
+  @override
+  String get offlineBody => 'Passez en ligne pour recevoir des courses.';
+
+  @override
+  String get onlineBody => 'En attente d\'un passager proche.';
+
+  @override
+  String get goOnline => 'Passer en ligne';
+
+  @override
+  String get goOffline => 'Passer hors ligne';
+
+  @override
+  String get earnedToday => 'Gagné aujourd\'hui';
+
+  @override
+  String get youEarn => 'Vous gagnez';
+
+  @override
+  String get newRide => 'Nouvelle demande';
+
+  @override
+  String get accept => 'Accepter';
+
+  @override
+  String get decline => 'Refuser';
+
+  @override
+  String jobPickup(String name) {
+    return 'Allez chercher $name';
+  }
+
+  @override
+  String get jobArrived => 'Je suis sur place';
+
+  @override
+  String jobPin(String name) {
+    return 'Demandez le code à $name';
+  }
+
+  @override
+  String jobPinDemo(String pin) {
+    return 'Démo : le passager dit $pin.';
+  }
+
+  @override
+  String get wrongPin => 'Ce code ne correspond pas.';
+
+  @override
+  String get jobStart => 'Démarrer la course';
+
+  @override
+  String jobRiding(String place) {
+    return 'Conduisez à $place';
+  }
+
+  @override
+  String get jobFinish => 'Terminer la course';
+
+  @override
+  String get driveOff => 'Chauffeurs agréés';
+
+  @override
+  String get help => 'Aide';
+
+  @override
+  String get helpBody => 'Des réponses d\'abord, quelqu\'un si besoin.';
+
+  @override
+  String get q1 => 'Comment annuler ?';
+
+  @override
+  String get a1 =>
+      'Ouvrez la réservation ou la course et touchez Annuler. Gratuit jusqu\'à 2 h avant pour un bus, jusqu\'au départ pour une course, 48 h avant pour un groupe.';
+
+  @override
+  String get q2 => 'Comment payer ?';
+
+  @override
+  String get a2 =>
+      'Les bus se paient en espèces à bord. Les courses en espèces, avec le portefeuille ou la carte.';
+
+  @override
+  String get q3 => 'Qui sont les chauffeurs ?';
+
+  @override
+  String get a3 =>
+      'Chaque chauffeur et transporteur est vérifié par un administrateur avant son premier trajet.';
+
+  @override
+  String get q4 => 'À quoi sert le code ?';
+
+  @override
+  String get a4 =>
+      'Donnez-le au chauffeur avant de partir. Il garantit que vous êtes dans la bonne voiture.';
+
+  @override
+  String get reportTitle => 'Signaler un problème';
+
+  @override
+  String get reportField => 'Que s\'est-il passé ?';
+
+  @override
+  String get reportShort => 'Écrivez au moins 10 caractères.';
+
+  @override
+  String reportSent(String code) {
+    return 'Signalement $code envoyé.';
+  }
+
+  @override
+  String get editProfile => 'Modifier le profil';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get saved => 'Enregistré.';
+
+  @override
+  String moveRefund(String place) {
+    return 'Remboursement, course vers $place';
+  }
+
+  @override
+  String get groupDetail => 'Offres des transporteurs';
+
+  @override
+  String get helpShort => 'Questions et problèmes';
+
+  @override
+  String placesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lieux',
+      one: '1 lieu',
+      zero: 'Aucun',
+    );
+    return '$_temp0';
+  }
 }

@@ -40,6 +40,12 @@ void main() {
         l10n.menuHistory,
         l10n.menuFavorites,
         l10n.menuFrequent,
+        l10n.savedPlaces,
+        l10n.wallet,
+        l10n.notices,
+        l10n.groups,
+        l10n.drive,
+        l10n.help,
       ]) {
         await tester.tap(find.byTooltip(l10n.openMenu));
         await tester.pumpAndSettle();

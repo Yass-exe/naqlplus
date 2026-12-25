@@ -7,6 +7,7 @@ import '../../core/formatting.dart';
 import '../../core/widgets/glass_page.dart';
 import '../../core/widgets/load_error.dart';
 import '../../core/widgets/pick_chip.dart';
+import '../../core/widgets/stop_field.dart';
 import '../../data/providers.dart';
 import 'stop_picker.dart';
 
@@ -64,7 +65,7 @@ class _SearchForm extends ConsumerWidget {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 22),
-        _StopField(
+        StopField(
           label: l10n.chooseFrom,
           value: context.stopName(search.from),
           icon: LucideIcons.circle,
@@ -78,7 +79,7 @@ class _SearchForm extends ConsumerWidget {
           tooltip: l10n.swapStops,
           icon: const Icon(LucideIcons.arrowDownUp, size: 20),
         ),
-        _StopField(
+        StopField(
           label: l10n.chooseTo,
           value: context.stopName(search.to),
           icon: LucideIcons.mapPin,
@@ -121,53 +122,6 @@ class _SearchForm extends ConsumerWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _StopField extends StatelessWidget {
-  const _StopField({
-    required this.label,
-    required this.value,
-    required this.icon,
-    required this.onTap,
-  });
-
-  final String label;
-  final String value;
-  final IconData icon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    return Material(
-      color: colors.surfaceContainerLowest.withValues(alpha: 0.7),
-      borderRadius: BorderRadius.circular(24),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-          child: Row(
-            children: [
-              Icon(icon, size: 20, color: colors.primary),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label, style: text.bodyMedium),
-                    Text(value, style: text.titleLarge),
-                  ],
-                ),
-              ),
-              const Icon(LucideIcons.chevronDown, size: 20),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

@@ -51,4 +51,23 @@ class FakeAuthRepository implements AuthRepository {
     _accounts.add((passenger: passenger, password: password));
     return passenger;
   }
+
+  @override
+  Future<Passenger> update(Passenger passenger) async {
+    await Future<void>.delayed(delay);
+    final index = _accounts.indexWhere(
+      (account) => account.passenger.username == passenger.username,
+    );
+    final isPhoneTaken = _accounts.any(
+      (account) =>
+          account.passenger.phone == passenger.phone &&
+          account.passenger.username != passenger.username,
+    );
+    if (isPhoneTaken) throw const AuthException(AuthProblem.phoneTaken);
+    _accounts[index] = (
+      passenger: passenger,
+      password: _accounts[index].password,
+    );
+    return passenger;
+  }
 }

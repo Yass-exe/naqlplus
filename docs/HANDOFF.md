@@ -1,6 +1,6 @@
 # NaqlPlus: where we are
 
-Last updated: 2026-12-23. Read this first in a new session.
+Last updated: 2026-12-24. Read this first in a new session.
 
 ## The project
 
@@ -14,9 +14,17 @@ A mobile app connecting passengers in Algeria with approved transport operators.
 
 **The Soft Glass design (design 2) now has the full passenger journey, on fake data.** Try it, then confirm it as the final design. Until then nothing is final.
 
-Built: log in, create account, welcome page, home with past trips, a side bar (profile, history, favorite buses, frequent destinations, language), English, French and Arabic with right-to-left layout, search, results sorted by time or price, no-trips page, trip details with places and total, booking, free cancellation until 2 hours before, and a demo of the travel day.
-Not built: group trips (the button shows a message), operator and admin screens.
+Built: everything in `docs/PLAN.md`. Accounts, bus search and booking, rides (now or reserved, live map, chat, share, safety, rating, receipt), wallet and promo codes, saved places, notifications, group trips with offers, driver mode, help, edit profile, and a wide layout for the website.
+Not built: operator and admin screens, backend, real GPS, real payments.
 
+A note with a UML diagram for each functionality: `~/obsidian/AI/naqlplus.md`.
+
+- Platforms: **web and Android only**, decided on 2026-12-24. The iOS and Linux folders were removed. `flutter create --platforms=ios .` brings one back.
+- This branch is a design test. The user will move the parts they like to the final branch.
+- `lib/data/providers/sources.dart` is the only file to change when the backend exists.
+- `lib/data/fake/demo_pace.dart` sets how fast the demo rides, offers and approvals go.
+- A ride paid with the wallet is charged when requested, and refunded when canceled.
+- Places and roads between Algiers and Boumerdès are approximate, in `lib/data/fake/city_map.dart`.
 - The French and Arabic texts were written by Claude. Have a fluent speaker read them before the defense.
 - Texts live in `lib/core/l10n/app_en.arb`, `app_fr.arb` and `app_ar.arb`. A new text goes in all three.
 - A favorite bus is one route, operator and time. Its page shows the next departure.
@@ -27,7 +35,7 @@ Not built: group trips (the button shows a message), operator and admin screens.
 
 Once chosen:
 1. Move that design into `naqlplus/`, the main app. Set its app ID back to `dz.naqlplus.app` and its name back to `NaqlPlus`.
-2. Delete `designs/`, after confirming (4 GB or more, almost all build files).
+2. Delete `designs/`, after confirming.
 3. Merge into `main`.
 4. Start Stage 1.
 
@@ -37,7 +45,7 @@ Once chosen:
 - **No Supabase.** Personal data should stay in Algeria. No source was found confirming that Algeria blocks it, so don't claim that in the thesis.
 - **Claude writes the code and explains it**, so it can be defended in front of the jury.
 - Material 3. The colours and button styles of all four designs are liked and should stay.
-- Version 1 uses cash payment. No online payment, live GPS or seat selection.
+- Buses are paid in cash. The wallet and card are a demo, with no real money. No live GPS or seat selection.
 
 Proposed rules, not confirmed one by one:
 - Free cancellation until 2 hours before a daily trip, 48 hours before a group trip
@@ -47,19 +55,9 @@ Proposed rules, not confirmed one by one:
 
 ## The four designs
 
-In `designs/`. Each is a complete Flutter project and installs as its own app.
+Each is on its own branch, and they are compared in `designs/README.md`. Only design 2 has every functionality.
 
-| Folder | Personality | Map |
-|---|---|---|
-| `design 1 (Mono Cards)` | A ticket in your hand | On the back of the ticket |
-| `design 2 (Soft Glass Stack)` | A window seat | In a rounded window |
-| `design 3 (Map First Bento)` | A control board | It is the screen |
-| `design 4 (Warm Editorial)` | A travel magazine | Full-width picture |
-
-`naqlplus/` still holds the first version of the Warm Editorial design, unchanged since the theme switch was added.
-
-**Built in each:** Home, Trip details, light and dark theme switch that is remembered.
-**Not built yet:** search, booking and group trips, except in design 2, which has everything except group trips.
+`naqlplus/` still holds the first version of the Warm Editorial design.
 
 ## Stages
 
@@ -94,15 +92,16 @@ _Updated 2026-12-23: the branches are now `main` and one per design (`design-1-m
 flutter emulators --launch Medium_Phone_API_37.0
 
 # Run a design
-cd ~/naqlplus/designs/"design 1 (Mono Cards)"
-flutter run
+cd ~/naqlplus/designs/"design 2 (Soft Glass Stack)"
+flutter run              # Android
+flutter run -d chrome    # website
 
 # Check it
 flutter analyze
 flutter test
 ```
 
-Last check on 2026-12-23: all 35 tests in the four designs passed. Every Home and Trip details screen was viewed on the virtual phone in light mode, and every Home screen in dark mode. Nothing has been tried on a real phone.
+Last check on 2026-12-24: all 50 tests passed. The website was walked through in Chromium at desktop and phone size, and a ride was taken on the virtual phone. Nothing has been tried on a real phone.
 
 ## How the code is organised
 

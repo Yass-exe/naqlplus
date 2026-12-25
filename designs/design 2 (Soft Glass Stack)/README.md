@@ -1,17 +1,17 @@
-# naqlplus
+# NaqlPlus, Soft Glass Stack
 
-A new Flutter project.
+The full app on demo data, for the web and Android. Log in with `amina` / `demo1234`, or the demo button.
 
-## Getting Started
+    flutter run              # Android
+    flutter run -d chrome    # website
+    flutter test
+    flutter gen-l10n         # after changing a text in lib/core/l10n/
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Folder | What it holds |
+|---|---|
+| `lib/features/` | One folder per part of the app |
+| `lib/core/` | Theme, languages, routes and shared widgets |
+| `lib/data/models/` | Trips, rides, bookings, money |
+| `lib/data/repositories/` | What the screens can ask for |
+| `lib/data/fake/` | Demo answers, to be replaced by the backend |
+| `lib/data/providers/` | What the screens watch. `sources.dart` is the only file to change for the backend |
